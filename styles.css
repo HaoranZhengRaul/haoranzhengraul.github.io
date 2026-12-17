@@ -1945,3 +1945,35 @@ a.award-badge {
 a.award-badge:hover {
   text-decoration: underline;
 }
+
+/* AMOR's venue in the intro sits after its heart, as part of the same link (his call, 17 Dec) */
+.amor-link.venue-link::after {
+  content: none;
+}
+
+/* Publication cards (his call, 17 Dec): accepted papers lead the list; every card wears a tag at its upper-left corner,
+   filled in the paper's colour for an accepted venue (ICLR 2027), outlined for preprints and working papers */
+.publication-item {
+  position: relative;
+}
+
+.pub-tag {
+  position: absolute;
+  top: -0.8rem;
+  left: var(--spacing-6);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--c, var(--primary-color));
+  background: var(--card-background);
+  color: var(--c-ink, var(--primary-color));
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.pub-tag-venue {
+  background: var(--c, var(--primary-color));
+  color: var(--c-on, #ffffff);
+}
