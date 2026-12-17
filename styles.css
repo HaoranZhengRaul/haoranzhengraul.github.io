@@ -1946,8 +1946,9 @@ a.award-badge:hover {
   text-decoration: underline;
 }
 
-/* AMOR's venue in the intro sits after its heart, as part of the same link (his call, 17 Dec) */
-.amor-link.venue-link::after {
+/* AMOR's venue in the intro: one link, its heart written in the text and the venue right after it (his call, 17 Dec),
+   so the link's own trailing heart is switched off */
+.amor-link.has-venue::after {
   content: none;
 }
 
