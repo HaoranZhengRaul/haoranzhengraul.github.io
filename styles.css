@@ -124,7 +124,7 @@
 
 /* ----------------------------------------------------------------------------------------------- base */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* a phone turned sideways enlarges no text of its own */
 body {
   font-family: var(--font-body);
   background-color: var(--paper);
@@ -304,7 +304,7 @@ body::before {                        /* in the paper itself, under everything l
 .principle {                          /* bold, larger, on a pale wash of ink: it should be the first thing read after the name */
   position: relative; display: inline-block; isolation: isolate;
   font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: clamp(1.45rem, 2.45vw, 1.95rem);
-  line-height: 1.25; color: var(--ink); margin: 12px 0 20px -14px; padding: 8px 30px 10px 18px;
+  line-height: 1.25; color: var(--ink); margin: 12px 0 20px -14px; padding: 8px 30px 10px 60px; text-indent: -42px;   /* the stroke hangs in the margin */
 }
 .principle::after {                   /* the wash: one broad, pale brush stroke behind the words */
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: 0.085;
@@ -315,6 +315,14 @@ body::before {                        /* in the paper itself, under everything l
   content: ""; display: inline-block; width: 30px; height: 9px; margin-right: 12px; vertical-align: middle; background: var(--seal);
   -webkit-mask: var(--brush-h-xs) center / 100% 100% no-repeat; mask: var(--brush-h-xs) center / 100% 100% no-repeat;
 }
+/* where the motto needs two lines (phones, tablets held upright, phones held sideways, an opened foldable) it turns at the
+   comma, and its second line starts under the first word; on a laptop it is one line, as it always was */
+.principle-turn { text-indent: 0; }
+@media (max-width: 699px), (max-width: 768px) and (orientation: landscape), (min-width: 700px) and (max-width: 1100px) and (orientation: portrait),
+       (pointer: coarse) and (max-width: 940px) and (orientation: landscape) {
+  .principle-turn { display: inline-block; }
+}
+@media (max-width: 374px) { .hero-left .principle { font-size: 1.22rem; } }   /* the narrowest phones (360 px): the first half still fits one line */
 
 .hero-text { max-width: 820px; position: relative; z-index: 1; }
 .hero-description { font-size: 1.16rem; line-height: 1.58; color: var(--ink-2); margin-bottom: 1rem; }
@@ -665,8 +673,9 @@ a.award-badge:hover { text-decoration: underline; }
   .name-row { justify-content: center; gap: 8px 12px; }
   .hero-name { font-size: 3.1rem; text-align: center; }
   .hero-social { width: 100%; justify-content: center; margin-left: 0; }
-  .principle { text-align: center; font-size: 1.3rem; }
-  .principle::before { display: none; }
+  .principle { display: block; width: fit-content; margin-left: auto; margin-right: auto; text-align: center; font-size: 1.3rem;
+               padding-left: 14px; padding-right: 14px; text-indent: 0; }   /* centred under the name, even sides: the first half fits a 360 px phone */
+  .principle::before { width: 20px; height: 7px; margin-right: 8px; }   /* the cinnabar stroke, smaller */
   .principle::after { -webkit-mask-size: 100% 150%; mask-size: 100% 150%; }   /* two lines: a taller wash */
   .hero-description { font-size: 1rem; }
   .hero-buttons { justify-content: center; }

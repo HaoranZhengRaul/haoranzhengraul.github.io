@@ -543,29 +543,46 @@ function initializeScroll() {
     const band = document.querySelector('.hero-scroll');
     const page = document.querySelector('.page-scroll');
     const hero = document.querySelector('.hero');
+    const bar = document.querySelector('.nav');
     if (!band && !page) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let mx = 0, queued = false;
+    let mx = 0, queued = false, m = null, vw = 0, vh = 0;
+    // what the drawing needs, measured once and again whenever something changes size, so scrolling reads no layout
+    function measure() {
+        if (window.innerWidth !== vw) { vw = window.innerWidth; vh = window.innerHeight; }   // a phone's bars folding away change only the height: keep it
+        m = { over: 0, drift: 0, heroH: 1, below: false, start: 0, end: 1, pageOver: 0, docH: 1 };
+        if (band && hero) {
+            m.over = Math.max(0, band.offsetWidth - vw);
+            m.drift = parseFloat(getComputedStyle(hero).getPropertyValue('--band-drift')) || 0;
+            m.heroH = hero.offsetHeight;
+            const top = hero.getBoundingClientRect().top + window.pageYOffset + band.offsetTop;   // the painting's top on the page
+            m.below = top >= vh;                       // a phone: the painting starts below the first screen, so it unrolls
+            m.start = top - vh;                        // from the moment it comes into view
+            m.end = top - (bar ? bar.offsetHeight : 0);   // to the moment its top reaches the bar
+        }
+        if (page) {
+            m.pageOver = Math.max(0, page.offsetWidth - vw);
+            m.docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        }
+    }
     function draw() {
         queued = false;
-        const y = window.pageYOffset, vw = window.innerWidth;
+        if (!m) measure();
+        const y = window.pageYOffset;
         if (band && hero) {
             // as the page scrolls, the painting glides down, away from the buttons and the photo, until its top is
             // fully in view, and drifts to the left
-            const over = Math.max(0, band.offsetWidth - vw);
-            const drift = parseFloat(getComputedStyle(hero).getPropertyValue('--band-drift')) || 0;
-            const p = Math.max(0, Math.min(1, y / Math.max(1, hero.offsetHeight * 0.6)));
-            const x = still.matches ? 0 : -p * over + mx * 12;
-            const dy = still.matches ? 0 : p * drift;
+            const p = Math.max(0, Math.min(1, m.below ? (y - m.start) / Math.max(1, m.end - m.start) : y / Math.max(1, m.heroH * 0.6)));
+            const x = still.matches ? 0 : -p * m.over + mx * 12;
+            const dy = still.matches ? 0 : p * m.drift;
             band.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
         }
         if (page) {
-            const over = Math.max(0, page.offsetWidth - vw);
-            const docP = Math.max(0, Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
-            const x = still.matches ? -over * 0.5 : -docP * over;      // drifts left as you read down
+            const docP = Math.max(0, Math.min(1, y / m.docH));
+            const x = still.matches ? -m.pageOver * 0.5 : -docP * m.pageOver;      // drifts left as you read down
             page.style.transform = 'translate3d(' + x.toFixed(1) + 'px, 0, 0)';
             // hidden on the first screen (it covered the text there), fading in as the hero scrolls away
-            const fade = hero ? Math.max(0, Math.min(1, (y - hero.offsetHeight * 0.35) / (hero.offsetHeight * 0.4))) : 1;
+            const fade = hero ? Math.max(0, Math.min(1, (y - m.heroH * 0.35) / (m.heroH * 0.4))) : 1;
             page.style.setProperty('--page-fade', fade.toFixed(3));
         }
     }
@@ -575,9 +592,15 @@ function initializeScroll() {
         requestAnimationFrame(draw);
         setTimeout(function() { if (queued) draw(); }, 60);   // if frames are paused (a background tab), draw anyway
     }
-    redrawPaintings = queue;
+    function remeasure() { m = null; queue(); }
+    redrawPaintings = remeasure;
     window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('load', remeasure);
+    if ('ResizeObserver' in window) {
+        const sizes = new ResizeObserver(remeasure);
+        [hero, band, page, document.body].forEach(function(e) { if (e) sizes.observe(e); });
+    }
     if (hero) {
         hero.addEventListener('mousemove', function(e) { mx = e.clientX / window.innerWidth - 0.5; queue(); });
         hero.addEventListener('mouseleave', function() { mx = 0; queue(); });
