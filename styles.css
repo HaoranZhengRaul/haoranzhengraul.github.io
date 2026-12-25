@@ -1075,7 +1075,9 @@ body:not(:has(.hero)) .page-scroll { --page-fade: 1; }
 .reveal { opacity: 0; transform: translate3d(0, 18px, 0); }
 .reveal.in { opacity: 1; transform: none; transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
 @media (prefers-reduced-motion: reduce) {
-  .js-fade .hero-left, .js-fade .hero-side, .reveal { opacity: 1; transform: none; transition: none; }
+  .js-fade .hero-left, .js-fade .hero-side { transform: none; }   /* clear until hero-in, as with motion, then at once (no fade), */
+  .js-fade.hero-in .hero-left, .js-fade.hero-in .hero-side { transition: none; }   /* so the photo's measured width lands first */
+  .reveal { opacity: 1; transform: none; transition: none; }
   .js-fade.hero-in .hero-text, .js-fade.hero-in .hero-buttons { transition: none; }
   .js-fade .hero-scroll { animation: none; }
 }
