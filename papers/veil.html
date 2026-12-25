@@ -73,9 +73,11 @@
     <script>(function () { var p = document.documentElement.getAttribute('data-painting'), l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; if (p !== 'qianli') l.crossOrigin = 'anonymous';
         var f = { streams: 'streams-and-mountains', qingming: 'qingming-rainbow-bridge', qianli: 'qianli-jiangshan' }[p]; if (!f) return;
-        l.href = '/assets/IMG/' + f + '.webp'; document.head.appendChild(l); })();</script>
+        l.href = '/assets/IMG/' + f + '.webp'; var shown = false; requestAnimationFrame(function () { shown = true; });
+        l.onload = l.onerror = function () { var d = document.documentElement; if (!shown) d.classList.add('painted-now'); d.classList.add('painted'); };   /* here before the first frame (cached): no fade */
+        document.head.appendChild(l); })();</script>
     <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261225d">
-    <link rel="stylesheet" href="/styles.css?v=20261225d">
+    <link rel="stylesheet" href="/styles.css?v=20261225e">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/IMG/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/IMG/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/IMG/apple-touch-icon.png">
@@ -162,6 +164,6 @@
         </div>
     </footer>
 
-    <script src="/script.js?v=20261225d"></script>
+    <script src="/script.js?v=20261225e"></script>
 </body>
 </html>

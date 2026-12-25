@@ -266,6 +266,12 @@ body::before {                        /* in the paper itself, under everything l
   -webkit-mask: none; mask: none; background: var(--painting) center / 100% 100% no-repeat;
 }
 [data-painting="qianli"] .hero-scroll { opacity: 0.95; }
+/* the painting along the hero's foot fades in once its file has arrived (the head script marks it 'painted'), instead of
+   appearing at a stroke: 千里江山圖, a full-colour band, read as a jump. With no script it simply shows. */
+.js-fade:not(.painted) .hero-scroll { opacity: 0; }
+.js-fade.painted .hero-scroll { animation: band-in 0.6s ease-out backwards; }
+.js-fade.painted-now .hero-scroll { animation-duration: 0.25s; }   /* already cached: a quick fade, never a pop */
+@keyframes band-in { from { opacity: 0; } }
 .hero .container { position: relative; z-index: 1; }
 .hero-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: start; }
 .hero-left { min-width: 0; }
@@ -1058,6 +1064,7 @@ body:not(:has(.hero)) .page-scroll { --page-fade: 1; }
 .reveal.in { opacity: 1; transform: none; transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .js-fade .hero-left, .js-fade .hero-side, .reveal { opacity: 1; transform: none; transition: none; }
+  .js-fade .hero-scroll { animation: none; }
 }
 
 /* the map's side is drawn from the start, only transparent until the turn's midpoint, so showing it is an opacity
