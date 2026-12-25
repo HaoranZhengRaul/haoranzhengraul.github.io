@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // previews the side you left; on phones a tap switches it. The hero's text side: a click on empty space (not on a word,
 // a link or a button) switches it to the research map and back; no hover, so the text stays easy to read and select.
 // On phones the hero doesn't flip (it is the text and the photo, as one).
-const phone = window.matchMedia('(max-width: 768px)');
+const phone = window.matchMedia('(max-width: 768px), (max-width: 1100px) and (orientation: portrait)');   // phones, and tablets held upright
 
 function onText(e) {
     // is the click on a rendered character (rather than on blank space)?
@@ -406,7 +406,8 @@ function photoSizes() {
     if (document.fonts && document.fonts.status === 'loading') return;
     const dpr = window.devicePixelRatio || 1;
     document.querySelectorAll('.profile-image').forEach(function(img) {
-        const r = img.getBoundingClientRect();
+        const z = parseFloat(img.dataset.zoom || '1');      // the face's zoom (frameFaces) draws the copy larger: choose it for the frame, so no bigger file
+        const b = img.getBoundingClientRect(), r = { width: b.width / z, height: b.height / z };
         if (!r.width || !r.height) return;
         const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0.75;
         const want = Math.ceil(Math.max(r.width, r.height * ratio));
@@ -422,25 +423,65 @@ function photoSizes() {
     });
 }
 
+// Each photo is framed on the person (data-face: where the face is across and down, and the photo's width over its height;
+// data-centre: the middle of the whole figure, foot to elbow, if it is not the face). Where the frame is narrower than the
+// photo, the crop is centred on the figure; where the frame has the photo's own shape, a slight zoom, anchored at the foot
+// so the feet stay in, moves the face toward the middle.
+function frameFaces() {
+    document.querySelectorAll('.profile-image[data-face]').forEach(function(img) {
+        const f = img.dataset.face.split(' ').map(Number), fx = f[0], ratio = f[2];
+        const aim = img.dataset.centre ? Number(img.dataset.centre) : fx;
+        img.style.removeProperty('transform'); img.style.removeProperty('transform-origin'); img.style.removeProperty('clip-path');
+        delete img.dataset.zoom;
+        const w = img.clientWidth, h = img.clientHeight;
+        if (!w || !h) return;
+        const sx = Math.max(1, ratio * h / w);           // the photo's width over the frame's, once it covers the frame
+        const x = sx > 1.001 ? Math.max(0, Math.min(1, (aim * sx - 0.5) / (sx - 1))) : 0.5;
+        img.style.objectPosition = (x * 100).toFixed(1) + '% ' + (img.classList.contains('formal-suit') ? '8%' : 'top');
+        const face = fx * sx - x * (sx - 1);             // where the face now sits across the frame
+        if (sx > 1.1 || Math.abs(face - 0.5) <= 0.05) return;   // a narrow frame is already framed by its crop
+        const z = 1.15, cut = ((1 - 1 / z) * 100).toFixed(2) + '%', right = face > 0.5;
+        img.style.transformOrigin = (right ? 'right' : 'left') + ' bottom';
+        img.style.transform = 'scale(' + z + ')';
+        img.style.clipPath = right ? 'inset(' + cut + ' 0 0 ' + cut + ')' : 'inset(' + cut + ' ' + cut + ' 0 0)';   // the picture stays inside its silk
+        img.dataset.zoom = z;
+    });
+}
+
 function initializePhotoFit() {
     const hero = document.querySelector('.hero');
     const left = document.querySelector('.hero-left');
     const img = document.querySelector('.flip-front .profile-image');
+    const box = document.querySelector('.hero-image');
     if (!hero || !left || !img) return;
-    const desk = window.matchMedia('(min-width: 769px)');
+    const desk = window.matchMedia('(min-width: 700px) and (orientation: portrait), (min-width: 769px)');   // the two columns
+    const upright = window.matchMedia('(min-width: 700px) and (max-width: 1100px) and (orientation: portrait)');   // a tablet held upright
     function fit() {
-        if (!desk.matches) { hero.style.removeProperty('--photo-w'); photoSizes(); return; }
+        if (!desk.matches) { hero.style.removeProperty('--photo-w'); if (box) { box.style.removeProperty('max-height'); box.style.removeProperty('min-height'); } photoSizes(); frameFaces(); return; }
         const past = document.getElementById('past');
         const flip = document.getElementById('hero-flip');
         if ((past && past.classList.contains('open')) || (flip && flip.classList.contains('show-back'))) return;
         const ratio = 1200 / 1600;   // the Palmer House photo's own shape (not the browser's rounded natural size, which moves with sizes)
         hero.style.removeProperty('--photo-w');   // every pass starts from the stylesheet's width, so a pass made before the fonts arrived cannot hold the photo wide
+        if (box) { box.style.removeProperty('max-height'); box.style.removeProperty('min-height'); }
+        if (upright.matches) {                  // a tablet held upright: a taller photo, a third of the width, down to the news line
+            hero.style.setProperty('--photo-w', Math.round(window.innerWidth * 0.34) + 'px');
+            photoSizes(); frameFaces(); redrawPaintings();
+            return;
+        }
+        // at most about a third of the screen's width: on a tablet the narrow column grows tall, and the photo would follow
+        // it to the whole screen's height; held there, the photo keeps its own shape instead of the column's height
+        const cap = Math.max(260, Math.round(window.innerWidth * 0.3));
+        let w = 0, natural = 0;
         for (let i = 0; i < 3; i++) {           // the column's height depends a little on its width: settle in a few steps
             const picture = left.getBoundingClientRect().height - 6 - 31;   // less the column's top gap and the mount's silk
-            const w = Math.round(picture * ratio + 28);
-            hero.style.setProperty('--photo-w', Math.max(260, Math.min(480, w)) + 'px');
+            natural = Math.round(picture * ratio + 28);
+            w = Math.max(260, Math.min(480, cap, natural));
+            hero.style.setProperty('--photo-w', w + 'px');
         }
+        if (box && natural > w) { const h = Math.round((w - 28) / ratio + 31) + 'px'; box.style.maxHeight = h; box.style.minHeight = h; }
         photoSizes();
+        frameFaces();
         redrawPaintings();
     }
     fit();
@@ -601,3 +642,27 @@ document.querySelectorAll('.publication-item').forEach(function(card) {
         if (e.metaKey || e.ctrlKey) window.open(page.href, '_blank'); else window.location.href = page.href;
     });
 });
+
+// Paper pages: the PDF preview loads where the browser can draw a PDF inside a page. Safari on iPad and Android cannot (the
+// box stays white), so there the paper's first page stands in, and a tap opens the whole paper in the browser's own viewer;
+// those devices then skip the PDF download as well.
+(function () {
+    const held = document.querySelector('.paper-pdf embed[data-src]');
+    if (!held) return;
+    const ua = navigator.userAgent;
+    const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const iPhone = /iPhone|iPod/.test(ua);
+    const page = document.querySelector('.paper-pdf .pdf-page');
+    if (page && (iPad || (!iPhone && navigator.pdfViewerEnabled === false))) {
+        held.remove();
+        page.hidden = false;
+        const note = document.querySelector('.paper-pdf .note');
+        if (note) note.hidden = true;
+        return;
+    }
+    const live = document.createElement('embed');         // a fresh element, so every browser loads it
+    live.type = 'application/pdf';
+    live.src = held.dataset.src;
+    live.setAttribute('aria-label', held.getAttribute('aria-label'));
+    held.replaceWith(live);
+})();
