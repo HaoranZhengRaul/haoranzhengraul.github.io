@@ -424,22 +424,27 @@ function photoSizes() {
 }
 
 // Each photo is framed on the person (data-face: where the face is across and down, and the photo's width over its height;
-// data-centre: the middle of the whole figure, foot to elbow, if it is not the face). Where the frame is narrower than the
-// photo, the crop is centred on the figure; where the frame has the photo's own shape, a slight zoom, anchored at the foot
-// so the feet stay in, moves the face toward the middle.
+// data-centre: the middle of the figure, if it is not the face). A frame much narrower than the photo (the tall frame of an
+// upright tablet, or the column grown by the research map or "Long, long ago") centres the figure; a frame of about the
+// photo's own shape keeps the stylesheet's centred crop, with a slight zoom, anchored at the foot so the feet stay in, when
+// the face sits well off the middle.
 function frameFaces() {
     document.querySelectorAll('.profile-image[data-face]').forEach(function(img) {
         const f = img.dataset.face.split(' ').map(Number), fx = f[0], ratio = f[2];
         const aim = img.dataset.centre ? Number(img.dataset.centre) : fx;
         img.style.removeProperty('transform'); img.style.removeProperty('transform-origin'); img.style.removeProperty('clip-path');
+        img.style.removeProperty('object-position');
         delete img.dataset.zoom;
         const w = img.clientWidth, h = img.clientHeight;
         if (!w || !h) return;
         const sx = Math.max(1, ratio * h / w);           // the photo's width over the frame's, once it covers the frame
-        const x = sx > 1.001 ? Math.max(0, Math.min(1, (aim * sx - 0.5) / (sx - 1))) : 0.5;
-        img.style.objectPosition = (x * 100).toFixed(1) + '% ' + (img.classList.contains('formal-suit') ? '8%' : 'top');
-        const face = fx * sx - x * (sx - 1);             // where the face now sits across the frame
-        if (sx > 1.1 || Math.abs(face - 0.5) <= 0.05) return;   // a narrow frame is already framed by its crop
+        if (sx > 1.1) {                                  // a narrow frame: the crop centres the figure
+            const x = Math.max(0, Math.min(1, (aim * sx - 0.5) / (sx - 1)));
+            img.style.objectPosition = (x * 100).toFixed(1) + '% ' + (img.classList.contains('formal-suit') ? '8%' : 'top');
+            return;
+        }
+        const face = fx * sx - 0.5 * (sx - 1);           // where the face sits in the centred crop
+        if (Math.abs(face - 0.5) <= 0.05) return;
         const z = 1.15, cut = ((1 - 1 / z) * 100).toFixed(2) + '%', right = face > 0.5;
         img.style.transformOrigin = (right ? 'right' : 'left') + ' bottom';
         img.style.transform = 'scale(' + z + ')';
@@ -485,6 +490,12 @@ function initializePhotoFit() {
         redrawPaintings();
     }
     fit();
+    // the frame grows when the research map is turned over or "Long, long ago" opens: frame the photos again for its shape
+    if ('ResizeObserver' in window) {
+        let pending = 0;
+        new ResizeObserver(function() { cancelAnimationFrame(pending); pending = requestAnimationFrame(frameFaces); })
+            .observe(document.querySelector('.flip-container'));
+    }
     if (!img.complete) img.addEventListener('load', fit, { once: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     let t;
