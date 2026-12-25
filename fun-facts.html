@@ -14,7 +14,7 @@
     <link rel="preload" href="/assets/fonts/zhi-mang-xing-normal-text-b839b7.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/liu-jian-mao-cao-normal-text-33dec3.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/lxgw-wenkai-tc-normal-text-f196cb.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261221">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261225d">
     <script>(function () { var d = document.documentElement, all = ['qingming', 'streams', 'qianli'], p = null, ls = null, now = Date.now();
         try { ls = window.localStorage; p = ls.getItem('painting-choice'); } catch (e) {}
         if (all.indexOf(p) < 0) {   // no painting picked: one drawn with equal odds per visit (every tab; a new draw after an hour away)
@@ -31,7 +31,7 @@
         l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; if (p !== 'qianli') l.crossOrigin = 'anonymous';
         var f = { streams: 'streams-and-mountains', qingming: 'qingming-rainbow-bridge', qianli: 'qianli-jiangshan' }[p]; if (!f) return;
         l.href = '/assets/IMG/' + f + '.webp'; document.head.appendChild(l); })();</script>
-    <link rel="stylesheet" href="/styles.css?v=20261225c">
+    <link rel="stylesheet" href="/styles.css?v=20261225d">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/IMG/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/IMG/favicon-32x32.png">
 </head>
@@ -177,7 +177,7 @@
         </div>
     </footer>
 
-    <script src="/script.js?v=20261225c"></script>
+    <script src="/script.js?v=20261225d"></script>
     <script>
         // the carousels: arrows, dots (the current one a cinnabar dash), and a swipe on touch screens
         document.querySelectorAll('[data-carousel]').forEach(function (fig) {

@@ -31,10 +31,10 @@
   --teaching:  #C25B3F; --teaching-ink:  #A0442F;   /* 朱磦 vermilion: teaching (the old red) */
 
   /* fonts */
-  --font-body:  'EB Garamond', 'Iowan Old Style', Georgia, serif;        /* classical book type */
-  --font-ui:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;   /* labels, tags, buttons */
-  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --font-brush: 'Nanum Brush Script', 'Brush Script MT', cursive;  /* the name: the most legible of the brushes */
+  --font-body:  'EB Garamond', 'EB Garamond FB Iowan', 'EB Garamond FB Georgia', 'EB Garamond FB Times', 'Iowan Old Style', Georgia, serif;        /* classical book type */
+  --font-ui:    'Inter', 'Inter FB Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;   /* labels, tags, buttons */
+  --font-serif: 'Cormorant Garamond', 'Cormorant Garamond FB Iowan', 'Cormorant Garamond FB Georgia', 'Cormorant Garamond FB Times', 'Iowan Old Style', Georgia, serif;
+  --font-brush: 'Nanum Brush Script', 'Nanum Brush Script FB Brush', 'Nanum Brush Script FB Snell', 'Brush Script MT', cursive;  /* the name: the most legible of the brushes */
   --font-cn:    'Ma Shan Zheng', 'Zhi Mang Xing', serif;           /* 郑昊然, simplified: 楷 with 溪山無盡, 行 with 清明上河圖, 草 with 千里江山圖 */
   --font-kai:   'LXGW WenKai TC', 'Kaiti TC', 'STKaiti', serif;     /* the paintings' names in the picker */
 
@@ -770,7 +770,8 @@ a.award-badge:hover { text-decoration: underline; }
 .past-toggle {                        /* quiet: a line of text with a small chevron, not a button that asks to be clicked;
                                          the hit area stays roomy (padding), and a near miss never flips the hero */
   display: inline-flex; align-items: center; gap: 9px; cursor: pointer; padding: 6px 12px 6px 0; border: none; background: none;
-  font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.16rem; color: var(--ink-2);
+  font-family: 'Cormorant Garamond', 'Cormorant Garamond FB Toggle Iowan', 'Cormorant Garamond FB Toggle Georgia', 'Cormorant Garamond FB Toggle Times', 'Iowan Old Style', Georgia, serif;
+  font-style: italic; font-weight: 700; font-size: 1.16rem; color: var(--ink-2);   /* its own stand-in: its words are not the motto's */
   transition: color var(--transition-fast);
 }
 .past-toggle:hover { color: var(--seal-ink); }
