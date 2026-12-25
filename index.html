@@ -39,15 +39,19 @@
         d.setAttribute('data-theme', 'light');
         d.setAttribute('data-painting', p);
         // the hero fades in as one piece once its fonts are ready, never word by word
-        d.classList.add('js-fade');
+        d.classList.add('js-fade', 'text-wait');
         var add = function () { d.classList.add('hero-in'); },
-            show = function () { requestAnimationFrame(add); setTimeout(add, 120); };   /* a timer too: a hidden tab draws no frames */
-        // wait for the fonts the first screen uses (not fonts.ready, which Chrome resolves before they load), 0.9 s at most
+            show = function () { requestAnimationFrame(add); setTimeout(add, 120); },   /* a timer too: a hidden tab draws no frames */
+            ready = function () { d.classList.remove('text-wait'); show(); };
+        // wait for the fonts the first screen uses (not fonts.ready, which Chrome resolves before they load): the hero shows
+        // after 0.9 s at most; its text block and buttons once the fonts are in, or once the browser draws its own letters
+        // instead (it waits 3 s from the first layout, so 3.3 s from here)
         document.addEventListener('DOMContentLoaded', function () {
-            if (!document.fonts || !document.fonts.load) return show();
+            setTimeout(ready, 3300);
+            if (!document.fonts || !document.fonts.load) return ready();
             Promise.all(['400 1em "EB Garamond"', 'italic 400 1em "EB Garamond"', 'italic 600 1em "Cormorant Garamond"',
                          '600 1em Inter', '1em "Nanum Brush Script"'].map(function (f) { return document.fonts.load(f, 'Haoran Zheng'); }))
-                .then(show, show);
+                .then(ready, ready);
         });
         setTimeout(show, 900); })();</script>
     <!-- the fonts come from the site itself; the ones the first screen needs are asked for at once -->
@@ -71,7 +75,7 @@
         document.head.appendChild(l); })();</script>
     <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261225d">
 
-    <link rel="stylesheet" href="styles.css?v=20261225e">
+    <link rel="stylesheet" href="styles.css?v=20261225f">
 
     <!-- Favicon Links -->
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/IMG/favicon-16x16.png">
@@ -184,7 +188,7 @@
                         </div>
                     </div>
                     <div class="hero-buttons">
-                        <a href="./Haoran Resume.pdf?v=20261224d" class="btn btn-primary btn-sealed" target="_blank" rel="noopener">
+                        <a href="./Haoran Resume.pdf?v=20261225f" class="btn btn-primary btn-sealed" target="_blank" rel="noopener">
                             <span class="seal" aria-hidden="true"></span>
                             Resume
                         </a>
@@ -447,6 +451,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261225e"></script>
+    <script src="script.js?v=20261225f"></script>
 </body>
 </html>

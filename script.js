@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // previews the side you left; on phones a tap switches it. The hero's text side: a click on empty space (not on a word,
 // a link or a button) switches it to the research map and back; no hover, so the text stays easy to read and select.
 // On phones the hero doesn't flip (it is the text and the photo, as one).
-const phone = window.matchMedia('(max-width: 768px), (max-width: 1100px) and (orientation: portrait)');   // phones, and tablets held upright
+const phone = window.matchMedia('(max-width: 768px), (max-width: 1100px) and (orientation: portrait), (max-height: 500px) and (pointer: coarse)');   // phones (upright or sideways), and tablets held upright
 
 function onText(e) {
     // is the click on a rendered character (rather than on blank space)?
@@ -462,8 +462,7 @@ function initializePhotoFit() {
         const ratio = 1200 / 1600;   // the Palmer House photo's own shape (not the browser's rounded natural size, which moves with sizes)
         hero.style.removeProperty('--photo-w');   // every pass starts from the stylesheet's width, so a pass made before the fonts arrived cannot hold the photo wide
         if (box) { box.style.removeProperty('max-height'); box.style.removeProperty('min-height'); }
-        if (upright.matches) {                  // a tablet held upright: a taller photo, a third of the width, down to the news line
-            hero.style.setProperty('--photo-w', Math.round(window.innerWidth * 0.34) + 'px');
+        if (upright.matches) {                  // a tablet held upright: a taller photo, a third of the width (styles.css), down to the news line
             photoSizes(); frameFaces(); redrawPaintings();
             return;
         }

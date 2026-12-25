@@ -914,6 +914,14 @@ a.award-badge:hover { text-decoration: underline; }
   .principle { font-size: clamp(1.35rem, 2.15vw, 1.68rem); }
 }
 @media (min-width: 1600px) { .hero { --photo-w: 430px; } }
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero { --photo-w: 34vw; }            /* a tablet held upright: the photo a third of the width, from the first paint */
+  @supports (width: round(34vw, 1px)) { .hero { --photo-w: round(34vw, 1px); } }   /* in whole pixels, where supported */
+}
+@media (min-width: 700px) and (max-width: 833px) and (orientation: portrait) {
+  .hero-buttons .news-latest { flex-wrap: wrap; row-gap: 2px; }   /* the narrower upright tablets: the label above the line, */
+  .hero-buttons .news-kicker { flex-basis: 100%; }                 /* so the line and its arrow fit inside the box */
+}
 @media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait), (min-width: 769px) and (max-width: 1100px) {
   .hero-buttons .news-latest { margin-left: 0; }        /* wraps under the two buttons on narrower screens */
 }
@@ -1022,7 +1030,7 @@ body:not(:has(.hero)) .page-scroll { --page-fade: 1; }
 .carousel-button:hover { color: var(--seal); background: var(--paper); }
 .carousel-prev { left: 24px; }
 .carousel-next { right: 24px; }
-.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; min-height: 8px; }   /* the dots' height before the script adds them */
 .carousel-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 4px; cursor: pointer;
   background: color-mix(in srgb, var(--ink) 24%, transparent); transition: width 0.25s ease, background 0.25s ease; }
 .carousel-dot.active { width: 26px; background: var(--seal); }
@@ -1060,10 +1068,15 @@ body:not(:has(.hero)) .page-scroll { --page-fade: 1; }
 .js-fade.hero-in .hero-side { transition-delay: 0.1s; }
 .js-fade .hero-side, .js-fade.hero-in .hero-side { transform: none; }   /* the photo fades without sliding (moving, a photo is
                                                                     drawn with a quick shrink that made a wavy pattern) */
+/* until the first screen's fonts are in (the <head> script), the hero's text block and buttons stay clear: their
+   underlines and outlines are drawn by boxes, not letters, and would show on empty paper while the letters wait */
+.text-wait .hero-text, .text-wait .hero-buttons { opacity: 0; }
+.js-fade.hero-in .hero-text, .js-fade.hero-in .hero-buttons { transition: opacity 0.25s ease-out; }
 .reveal { opacity: 0; transform: translate3d(0, 18px, 0); }
 .reveal.in { opacity: 1; transform: none; transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .js-fade .hero-left, .js-fade .hero-side, .reveal { opacity: 1; transform: none; transition: none; }
+  .js-fade.hero-in .hero-text, .js-fade.hero-in .hero-buttons { transition: none; }
   .js-fade .hero-scroll { animation: none; }
 }
 
