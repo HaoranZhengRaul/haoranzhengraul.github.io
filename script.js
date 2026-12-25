@@ -505,6 +505,15 @@ function initializeTimeline() {
         if (next) item.style.setProperty('--c-next', getComputedStyle(next).getPropertyValue('--c').trim());
     });
     const wide = window.matchMedia('(min-width: 900px)');
+    function links() {                               // each stretch of line runs from this dab to the next
+        items.forEach(function(item, i) {
+            const next = items[i + 1];
+            if (!next) return;
+            const a = item.querySelector('.timeline-marker').getBoundingClientRect();
+            const b = next.querySelector('.timeline-marker').getBoundingClientRect();
+            item.style.setProperty('--link-h', Math.max(0, b.top - a.top) + 'px');
+        });
+    }
     function layout() {
         if (wide.matches && items.length > 2) {
             const gap = 46;                          // even breathing room between cards on the same side
@@ -514,16 +523,14 @@ function initializeTimeline() {
         } else {
             timeline.style.removeProperty('--tuck');
         }
-        items.forEach(function(item, i) {            // each stretch of line runs from this dab to the next
-            const next = items[i + 1];
-            if (!next) return;
-            const a = item.querySelector('.timeline-marker').getBoundingClientRect();
-            const b = next.querySelector('.timeline-marker').getBoundingClientRect();
-            item.style.setProperty('--link-h', Math.max(0, b.top - a.top) + 'px');
-        });
+        links();
     }
     layout();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    window.addEventListener('load', layout);
+    // the cards can take their new gap a few frames after it is set, and fonts.ready can come before the fonts (Chrome):
+    // whenever the timeline's own size changes, measure the stretches again (that changes no size, so it cannot loop)
+    if ('ResizeObserver' in window) new ResizeObserver(links).observe(timeline);
     let t;
     window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(layout, 120); });
 }
