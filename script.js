@@ -406,7 +406,7 @@ function photoSizes() {
     if (document.fonts && document.fonts.status === 'loading') return;
     const dpr = window.devicePixelRatio || 1;
     document.querySelectorAll('.profile-image').forEach(function(img) {
-        const z = parseFloat(img.dataset.zoom || '1');      // the face's zoom (frameFaces) draws the copy larger: choose it for the frame, so no bigger file
+        const z = parseFloat(getComputedStyle(img).getPropertyValue('--zoom')) || 1;   // the photo's zoom draws the copy larger: choose it for the frame, so no bigger file
         const b = img.getBoundingClientRect(), r = { width: b.width / z, height: b.height / z };
         if (!r.width || !r.height) return;
         const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0.75;
@@ -424,32 +424,25 @@ function photoSizes() {
 }
 
 // Each photo is framed on the person (data-face: where the face is across and down, and the photo's width over its height;
-// data-centre: the middle of the figure, if it is not the face). A frame much narrower than the photo (the tall frame of an
-// upright tablet, or the column grown by the research map or "Long, long ago") centres the figure; a frame of about the
-// photo's own shape keeps the stylesheet's centred crop, with a slight zoom, anchored at the foot so the feet stay in, when
-// the face sits well off the middle.
+// data-centre: the middle of the figure, if it is not the face). The stylesheet draws the framing for the usual frame from
+// the first paint; only a frame much taller than the photo's own shape (an upright tablet, or the column grown by the
+// research map or "Long, long ago") moves the crop here, so the figure sits in the middle. A style is written only when it
+// changes.
 function frameFaces() {
     document.querySelectorAll('.profile-image[data-face]').forEach(function(img) {
-        const f = img.dataset.face.split(' ').map(Number), fx = f[0], ratio = f[2];
-        const aim = img.dataset.centre ? Number(img.dataset.centre) : fx;
-        img.style.removeProperty('transform'); img.style.removeProperty('transform-origin'); img.style.removeProperty('clip-path');
-        img.style.removeProperty('object-position');
-        delete img.dataset.zoom;
+        const f = img.dataset.face.split(' ').map(Number), ratio = f[2];
+        const aim = img.dataset.centre ? Number(img.dataset.centre) : f[0];
         const w = img.clientWidth, h = img.clientHeight;
         if (!w || !h) return;
         const sx = Math.max(1, ratio * h / w);           // the photo's width over the frame's, once it covers the frame
-        if (sx > 1.1) {                                  // a narrow frame: the crop centres the figure
-            const x = Math.max(0, Math.min(1, (aim * sx - 0.5) / (sx - 1)));
-            img.style.objectPosition = (x * 100).toFixed(1) + '% ' + (img.classList.contains('formal-suit') ? '8%' : 'top');
-            return;
+        let want = '';                                   // '' = the stylesheet's framing
+        if (sx > 1.1) {
+            const z = parseFloat(getComputedStyle(img).getPropertyValue('--zoom')) || 1;
+            const target = 1 - 0.5 / z;                  // where the figure must sit before the zoom (from the right) to end in the middle
+            const x = Math.max(0, Math.min(1, (aim * sx - target) / (sx - 1)));
+            want = (x * 100).toFixed(1) + '% ' + (img.classList.contains('formal-suit') ? '8%' : 'top');
         }
-        const face = fx * sx - 0.5 * (sx - 1);           // where the face sits in the centred crop
-        if (Math.abs(face - 0.5) <= 0.05) return;
-        const z = 1.15, cut = ((1 - 1 / z) * 100).toFixed(2) + '%', right = face > 0.5;
-        img.style.transformOrigin = (right ? 'right' : 'left') + ' bottom';
-        img.style.transform = 'scale(' + z + ')';
-        img.style.clipPath = right ? 'inset(' + cut + ' 0 0 ' + cut + ')' : 'inset(' + cut + ' ' + cut + ' 0 0)';   // the picture stays inside its silk
-        img.dataset.zoom = z;
+        if ((img.dataset.framed || '') !== want) { img.style.objectPosition = want; img.dataset.framed = want; }
     });
 }
 
