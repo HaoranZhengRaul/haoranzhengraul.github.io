@@ -686,6 +686,11 @@ a.award-badge:hover { text-decoration: underline; }
 
 /* ----------------------------------------------------------------------------------------------- the painting picker */
 .paint-picker { position: relative; }
+/* the painting's name is in the menu button from the first paint (the head script has already chosen the painting); the
+   script writes the same name a moment later, so the menu never moves */
+[data-painting="streams"] .paint-current:empty::before { content: "溪山無盡"; }
+[data-painting="qingming"] .paint-current:empty::before { content: "清明上河圖"; }
+[data-painting="qianli"] .paint-current:empty::before { content: "千里江山圖"; }
 .paint-toggle {
   display: flex; align-items: center; gap: 7px; border: none; background: none; cursor: pointer; color: var(--ink-2);
   padding: 6px 9px; border-radius: var(--radius-md); font-family: var(--font-kai); font-size: 0.98rem; letter-spacing: 0.04em;
