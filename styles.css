@@ -1,0 +1,1047 @@
+/* ===================================================================================================================
+   The site: ink on rice paper (山水).
+   Paper and ink for everything; one colour for each of the three fields; cinnabar (朱砂) only for the seal and accents.
+   The research figure uses the same colours. Change a colour here and every page follows (index, papers, fun facts).
+   =================================================================================================================== */
+:root {
+  /* paper and ink */
+  --paper:   #F3EDE1;          /* 宣紙 rice paper: the page */
+  --paper-2: #EAE2D1;          /* a deeper paper: alternate sections, mats */
+  --card:    #F8F4EC;          /* cards: a lighter sheet laid on the page */
+  --ink:     #26231F;          /* 墨: headings */
+  --ink-2:   #47423C;          /* body text */
+  --ink-3:   #7A7369;          /* quiet text: dates, captions */
+  --line:    rgba(38, 35, 31, 0.14);
+  --seal:    #B5372B;          /* 朱砂 cinnabar: the seal, accents, the active link */
+  --seal-ink:#A3301F;          /* cinnabar for text */
+  --seal-light: #BF4335;       /* the seal's red, a touch lighter (the seal's speckles lighten it to the eye): Download CV */
+  --name-ink: var(--ink);      /* the name in the hero: ink, like everything that is not a PI or a paper */
+  --landscape: #2A2621;        /* the painting's ink */
+  --land-op: 0.8;
+
+  /* the three fields (青綠山水, blue-green and gold;): shape colour, text colour */
+  --cs:   #1F4E79; --cs-ink:   #1F4E79;     /* 石青 deep azurite: Computer Science, AI (AMOR, Conceptizer, SCENE, Dr. Shani) */
+  --mk:   #A87A22; --mk-ink:   #7F5B14;     /* gold (泥金): Marketing (the Booth pre-doc, the Veil paper, Dr. Kraft) */
+  --mind: #2B7A61; --mind-ink: #256A54;     /* 石綠 malachite: Cognitive Science (ConsciousnessBench, Dr. Epley) */
+  --plain: #8A8276; --plain-ink: #5E574E;   /* ink grey: the other positions (CAAS) */
+  /* the old figure's two other stage colours, back in this palette */
+  --undergrad: #BA0C2F; --undergrad-ink: #BA0C2F;   /* Ohio State scarlet (official, PMS 200): Ohio State, Dr. Reed */
+  --masters:   #800000; --masters-ink:   #800000;   /* UChicago maroon (official, PMS 202): the M.S. (education in the
+                                                       schools' own colours, apart from the CS blue) */
+  --teaching:  #C25B3F; --teaching-ink:  #A0442F;   /* 朱磦 vermilion: teaching (the old red) */
+
+  /* fonts */
+  --font-body:  'EB Garamond', 'Iowan Old Style', Georgia, serif;        /* classical book type */
+  --font-ui:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;   /* labels, tags, buttons */
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-brush: 'Nanum Brush Script', 'Brush Script MT', cursive;  /* the name: the most legible of the brushes */
+  --font-cn:    'Ma Shan Zheng', 'Zhi Mang Xing', serif;           /* 郑昊然, simplified: 楷 with 溪山無盡, 行 with 清明上河圖, 草 with 千里江山圖 */
+  --font-kai:   'LXGW WenKai TC', 'Kaiti TC', 'STKaiti', serif;     /* the paintings' names in the picker */
+
+  /* the painting behind the page (saved per visitor; script.js and the <head> line set data-painting) */
+  --painting: url("/assets/IMG/qingming-rainbow-bridge.webp"); --painting-ratio: 4.541; --painting-overlap: 0;
+  --page-max: 0.11;                /* the page-wide copy: how strong at most (faint, behind the text) */
+
+  /* sizes */
+  --font-size-xs: 0.75rem; --font-size-sm: 0.875rem; --font-size-base: 1rem; --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem; --font-size-2xl: 1.5rem; --font-size-3xl: 1.875rem; --font-size-4xl: 2.25rem; --font-size-5xl: 3rem;
+  --spacing-1: 0.25rem; --spacing-2: 0.5rem; --spacing-3: 0.75rem; --spacing-4: 1rem; --spacing-5: 1.25rem; --spacing-6: 1.5rem;
+  --spacing-8: 2rem; --spacing-10: 2.5rem; --spacing-12: 3rem; --spacing-16: 4rem; --spacing-20: 5rem;
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+  --transition-fast: 150ms ease-in-out; --transition-normal: 300ms ease-in-out;
+  --shadow-small: 0 1px 2px rgba(38, 35, 31, 0.06);
+  --shadow-medium: 0 6px 18px -8px rgba(38, 35, 31, 0.22);
+  --shadow-large: 0 18px 36px -14px rgba(38, 35, 31, 0.28);
+
+  /* brush strokes, used as masks (so they take any colour): a horizontal stroke, a vertical one, a ring */
+  /* the brushes and the paper's fibres: rendered once from the original SVGs (feTurbulence and feDisplacementMap) into
+     static images, so no browser re-runs those filters while painting (Safari did, on every scroll and turn) */
+  --brush-h: url("/assets/IMG/brush/brush-h.webp");
+  --brush-h-small: url("/assets/IMG/brush/brush-h-small.webp");   /* the same stroke, small, for marks a few pixels wide */
+  /* the same strokes rendered near each use's drawn size on a 2x screen, so no browser shrinks them much (Chrome shrank
+     the large ones coarsely and they looked pixelated): */
+  --brush-h-xs: url("/assets/IMG/brush/brush-h-xs.webp");         /* 64 x 16: the guiding line's dash, connectors, bullets */
+  --brush-h-s: url("/assets/IMG/brush/brush-h-s.webp");           /* 128 x 14: the menu's underline, the stories' titles */
+  --brush-h-m: url("/assets/IMG/brush/brush-h-m.webp");           /* 240 x 20: the section titles */
+  --brush-h-frame: url("/assets/IMG/brush/brush-h-frame.webp");   /* 720 x 16: the photo frames, top and bottom */
+  --brush-h-line: url("/assets/IMG/brush/brush-h-line.webp");     /* 2400 x 10: the long lines (under the menu, News) */
+  --brush-v-s: url("/assets/IMG/brush/brush-v-s.webp");           /* 12 x 120: the painting menu's mark */
+  --brush-v-m: url("/assets/IMG/brush/brush-v-m.webp");           /* 16 x 220: the cards' edges */
+  --brush-v-frame: url("/assets/IMG/brush/brush-v-frame.webp");   /* 16 x 880: the photo frames, the sides */
+  --brush-ring-s: url("/assets/IMG/brush/brush-ring-s.webp");     /* 96 x 96: the icon rings */
+  --brush-v: url("/assets/IMG/brush/brush-v.webp");
+  --brush-ring: url("/assets/IMG/brush/brush-ring.webp");
+  --paper-grain: url("/assets/IMG/brush/paper-grain.webp");
+
+  /* older names, so pages with their own styles (fun facts) follow the new colours */
+  --primary-color: var(--ink); --primary-hover: var(--seal); --secondary-color: var(--ink-3); --accent-color: var(--seal);
+  --background-color: var(--paper); --background-secondary: var(--paper-2); --card-background: var(--card);
+  --text-primary: var(--ink); --text-secondary: var(--ink-2); --text-muted: var(--ink-3); --border-color: var(--line);
+}
+
+/* The other two palettes from the theme board, one attribute away: <html data-palette="1"> or "3" */
+[data-palette="1"] { --cs: #2F5D8C; --cs-ink: #2F5D8C; --mk: #9C5A2A; --mk-ink: #8A4E22; --mind: #3B7A5E; --mind-ink: #336B52; }
+[data-palette="3"] { --cs: #2E3D4D; --cs-ink: #2E3D4D; --mk: #7A5A3C; --mk-ink: #6E5034; --mind: #546A5F; --mind-ink: #4A5E54; }
+
+/* Night: the same painting by moonlight, ink-dark paper and silver ink */
+[data-theme="dark"] {
+  --paper:   #15171B;
+  --paper-2: #1B1E23;
+  --card:    #1F2227;
+  --ink:     #EAE4D7;
+  --ink-2:   #C9C2B4;
+  --ink-3:   #8E877B;
+  --line:    rgba(234, 228, 215, 0.13);
+  --seal:    #C24636;
+  --seal-ink:#DE6A5C;
+  --landscape: #D4CDBF;
+  --land-op: 0.5;
+  --cs:   #86AEDC; --cs-ink:   #86AEDC;
+  --mk:   #E2BE6E; --mk-ink:   #E2BE6E;
+  --mind: #84C9B0; --mind-ink: #84C9B0;
+  --plain: #9C958A; --plain-ink: #C9C2B4;
+  --undergrad: #EE8A9C; --undergrad-ink: #F19BAA;
+  --masters:   #D98C8C; --masters-ink:   #E2A0A0;
+  --teaching:  #E39A86; --teaching-ink:  #EBA593;
+  --shadow-small: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+  --shadow-large: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
+}
+[data-theme="dark"][data-palette="1"] { --cs: #93B6DB; --cs-ink: #93B6DB; --mk: #DBA877; --mk-ink: #DBA877; --mind: #94C8AC; --mind-ink: #94C8AC; }
+[data-theme="dark"][data-palette="3"] { --cs: #AFC0D2; --cs-ink: #AFC0D2; --mk: #CDB091; --mk-ink: #CDB091; --mind: #A9BDB2; --mind-ink: #A9BDB2; }
+
+/* Give an element a stage class and it takes its stage's colours: the figure's stages, as the three fields plus
+   Ohio State and teaching in their own colours: education in the schools' colours */
+.stage-ai                 { --c: var(--cs);    --c-ink: var(--cs-ink); }      /* SCENE too: a CS paper */
+.stage-masters            { --c: var(--masters); --c-ink: var(--masters-ink); }
+.stage-predoc             { --c: var(--mk);    --c-ink: var(--mk-ink); }
+.stage-mind               { --c: var(--mind);  --c-ink: var(--mind-ink); }
+.stage-undergrad          { --c: var(--undergrad); --c-ink: var(--undergrad-ink); }
+.stage-teaching           { --c: var(--teaching);  --c-ink: var(--teaching-ink); }
+.stage-neutral, .stage-papers { --c: var(--plain); --c-ink: var(--plain-ink); }
+[class*="stage-"] { --c-bg: color-mix(in srgb, var(--c) 8%, var(--card)); --c-on: #fff; }
+[data-theme="dark"] [class*="stage-"] { --c-on: #15171B; }
+
+/* ----------------------------------------------------------------------------------------------- base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  color: var(--ink-2);
+  line-height: 1.6;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+/* rice-paper fibres over the whole page, very faint */
+body::before {                        /* in the paper itself, under everything laid on it (the photos, the cards, the
+                                         paintings): on top, without a blend mode, it streaked the photos;
+                                         no blend mode either way (Safari re-blended the whole page on every frame) */
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image: var(--paper-grain); background-size: 320px 320px; opacity: 0.45;
+}
+[data-theme="dark"] body::before { opacity: 0.14; }   /* (night is off; no blend modes, for Safari) */
+::selection { background: color-mix(in srgb, var(--seal) 22%, transparent); }
+
+.container { max-width: 1300px; margin: 0 auto; padding: 0 var(--spacing-6); }
+
+/* The seal (印章): 鄭 in Shuowen small seal, carved white into cinnabar. Shape from the SVG, colour from here. */
+.seal {
+  display: inline-block; flex: none; width: var(--seal-size, 40px); aspect-ratio: 1;
+  background: var(--seal);
+  -webkit-mask: url("/assets/IMG/seal-zheng.webp") center / contain no-repeat;   /* seal-zheng.svg rendered once (its
+          mask: url("/assets/IMG/seal-zheng.webp") center / contain no-repeat;    rough edge is a filter) */
+}
+
+/* ----------------------------------------------------------------------------------------------- top bar */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background-color: color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.nav::after {                         /* the bar's lower edge: one long, thin brush line */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 5px; opacity: 0.4;
+  background: var(--ink);
+  -webkit-mask: var(--brush-h-line) center / 100% 100% no-repeat; mask: var(--brush-h-line) center / 100% 100% no-repeat;
+}
+.nav.scrolled { box-shadow: 0 8px 20px -14px rgba(38, 35, 31, 0.35); }
+.nav-container {
+  max-width: 1240px; margin: 0 auto; padding: 0 var(--spacing-6);
+  display: flex; align-items: center; justify-content: space-between; height: 64px;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+.nav-brand .seal { --seal-size: 28px; }
+.nav-name { font-size: 1.2rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.nav-cn { font-family: var(--font-cn); font-size: 1.22rem; line-height: 1; color: var(--ink-2); letter-spacing: 0.06em; white-space: nowrap; }
+.nav-role { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.nav-links { display: flex; align-items: center; gap: var(--spacing-6); }
+.nav-link { position: relative; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 1.08rem; transition: color var(--transition-fast); }
+.nav-link::after {                    /* a short brush stroke under the link: on hover, and for the section you are in */
+  content: ""; position: absolute; left: -4px; right: -4px; bottom: -7px; height: 6px;
+  background: var(--seal); opacity: 0; transform: scaleX(0.4); transform-origin: left center;
+  transition: opacity var(--transition-fast), transform var(--transition-normal);
+  -webkit-mask: var(--brush-h-s) center / 100% 100% no-repeat; mask: var(--brush-h-s) center / 100% 100% no-repeat;
+}
+.nav-link:hover { color: var(--ink); }
+.nav-link:hover::after { opacity: 0.55; transform: scaleX(1); }
+.nav-link.active { color: var(--seal-ink); }
+.nav-link.active::after { opacity: 0.95; transform: scaleX(1); }
+
+.theme-toggle {
+  position: relative; width: 38px; height: 38px; border: none; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), transform var(--transition-normal);
+}
+.theme-toggle:hover { background-color: color-mix(in srgb, var(--ink) 8%, transparent); }
+.theme-toggle .sun-icon, .theme-toggle .moon-icon {
+  position: absolute; width: 19px; height: 19px; color: var(--ink-2); transition: all var(--transition-normal);
+}
+.theme-toggle .moon-icon { opacity: 0; transform: rotate(90deg); }
+[data-theme="dark"] .theme-toggle .sun-icon { opacity: 0; transform: rotate(-90deg); }
+[data-theme="dark"] .theme-toggle .moon-icon { opacity: 1; transform: rotate(0deg); }
+
+.mobile-menu-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: var(--spacing-2); }
+.mobile-menu-toggle span { width: 20px; height: 2px; background-color: var(--ink); transition: all var(--transition-fast); border-radius: 2px; }
+.mobile-menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ----------------------------------------------------------------------------------------------- buttons, links */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--spacing-2);
+  padding: 0.7rem 1.35rem; border-radius: var(--radius-md); text-decoration: none; font-weight: 500;
+  font-family: var(--font-ui); font-size: 0.95rem; cursor: pointer; border: none; transition: all var(--transition-fast);
+}
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background-color: var(--seal-light); color: #fff; box-shadow: 0 5px 12px -9px color-mix(in srgb, var(--seal) 70%, transparent); }
+.btn-primary:hover { background-color: var(--seal); color: #fff; transform: translateY(-2px); box-shadow: var(--shadow-medium); }
+.btn-outline { border: 1.5px solid color-mix(in srgb, var(--seal) 65%, transparent); color: var(--seal-ink); background: color-mix(in srgb, var(--card) 70%, transparent); }
+.btn-outline:hover { border-color: var(--seal); background-color: var(--seal); color: #fff; transform: translateY(-2px); }
+
+.inline-link, .casual-link, .bold-link {
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  transition-property: color, border-color, background-color; transition-duration: 150ms;
+}
+.inline-link { font-weight: 500; }
+.casual-link { font-weight: 400; }
+.bold-link { font-weight: 600; }
+.inline-link:hover, .casual-link:hover, .bold-link:hover { color: var(--seal-ink); border-bottom-color: var(--seal); }
+.inline-link[class*="stage-"], .casual-link[class*="stage-"] { color: var(--c-ink); border-bottom-color: color-mix(in srgb, var(--c) 35%, transparent); }
+.inline-link[class*="stage-"] { font-weight: 400; }            /* the professors: their fields' colours alone, not bold */
+.inline-link[class*="stage-"]:hover, .casual-link[class*="stage-"]:hover { color: var(--c-ink); border-bottom-color: var(--c); }
+.text-link { color: inherit; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+.hl { color: var(--c-ink); font-weight: 600; }
+/* the research focus: a stroke of cinnabar under it, the way scholars marked key lines in red (朱筆) */
+.focus-phrase {
+  color: var(--ink); font-weight: 500; padding: 0 0.04em 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: url("/assets/IMG/brush/focus-underline.webp") 0 100% / 100% 0.36em no-repeat;
+}
+
+/* ----------------------------------------------------------------------------------------------- the hero */
+.hero {
+  --band-w: min(calc(100vw + 240px), 1900px);      /* always wider than the screen, so it can drift */
+  --band-h: calc(var(--band-w) / var(--painting-ratio));
+  position: relative; overflow: hidden;
+  padding: 86px 0 calc(var(--band-h) * (1 - var(--painting-overlap)) + 4px);
+}
+/* The chosen painting along the hero's foot, crisp. It unrolls as you scroll, right to left, the way a handscroll is
+   read (script.js moves it). Ink paintings come as a mask (coloured by --landscape); 千里江山圖 as itself, on its silk. */
+.hero-scroll, .page-scroll {
+  position: absolute; left: 0; bottom: 0; pointer-events: none; will-change: transform;
+  background: var(--landscape);
+  -webkit-mask: var(--painting) center / 100% 100% no-repeat; mask: var(--painting) center / 100% 100% no-repeat;
+}
+.hero-scroll { z-index: 0; width: var(--band-w); height: var(--band-h); opacity: var(--land-op); }
+/* the same painting, large and faint, behind the whole page, so it is still there after the hero scrolls away;
+   it fades in below the hero and pans across as you read down (script.js sets --page-fade and the position) */
+.page-scroll {
+  position: fixed; z-index: -1; height: 70vh; width: calc(70vh * var(--painting-ratio));
+  opacity: calc(var(--page-fade, 0) * var(--page-max)); transition: opacity 0.4s ease;   /* hidden until the script says (no flash on load) */
+}
+[data-painting="streams"]  { --painting: url("/assets/IMG/streams-and-mountains.webp"); --painting-ratio: 6.031; --painting-overlap: 0.14; --font-cn: 'Ma Shan Zheng', serif; }
+[data-painting="qingming"] { --font-cn: 'Zhi Mang Xing', serif; }
+[data-painting="qianli"]   { --painting: url("/assets/IMG/qianli-jiangshan.webp"); --painting-ratio: 6.165; --painting-overlap: 0; --page-max: 0.2; --font-cn: 'Liu Jian Mao Cao', serif; }
+[data-painting="qianli"] .hero-scroll, [data-painting="qianli"] .page-scroll {
+  -webkit-mask: none; mask: none; background: var(--painting) center / 100% 100% no-repeat;
+}
+[data-painting="qianli"] .hero-scroll { opacity: 0.95; }
+.hero .container { position: relative; z-index: 1; }
+.hero-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: start; }
+.hero-left { min-width: 0; }
+
+.name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 30px; }
+.hero-title { margin: 0; }
+.hero-name {
+  display: block; font-family: var(--font-brush); font-weight: 400; font-size: clamp(3.4rem, 6.4vw, 5.5rem);
+  line-height: 0.95; color: var(--name-ink); letter-spacing: 0.01em;
+}
+.signature { display: flex; align-items: center; gap: 10px; }
+.signature-cn {
+  writing-mode: vertical-rl; font-family: var(--font-cn); font-size: 1.35rem; line-height: 1.02;
+  letter-spacing: 0.1em; color: var(--ink-2);
+}
+.signature .seal { --seal-size: 46px; }
+.hero-social { display: flex; gap: 12px; margin-left: 6px; }
+.social-link {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: var(--radius-full); color: var(--ink-2); text-decoration: none; transition: color var(--transition-fast), transform var(--transition-fast);
+}
+.social-link::before {                /* a brush-drawn ring */
+  content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.6;
+  -webkit-mask: var(--brush-ring-s) center / 100% 100% no-repeat; mask: var(--brush-ring-s) center / 100% 100% no-repeat;
+}
+.social-link svg { width: 17px; height: 17px; }
+.social-link:hover { color: var(--seal); transform: translateY(-2px); }
+
+/* the line that guides the research, right under the name */
+.principle {                          /* bold, larger, on a pale wash of ink: it should be the first thing read after the name */
+  position: relative; display: inline-block; isolation: isolate;
+  font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: clamp(1.45rem, 2.45vw, 1.95rem);
+  line-height: 1.25; color: var(--ink); margin: 12px 0 20px -14px; padding: 8px 30px 10px 18px;
+}
+.principle::after {                   /* the wash: one broad, pale brush stroke behind the words */
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: 0.085;
+  -webkit-mask: var(--brush-h) center / 100% 100% no-repeat; mask: var(--brush-h) center / 100% 100% no-repeat;
+}
+[data-theme="dark"] .principle::after { opacity: 0.12; }
+.principle::before {                  /* and a short stroke of cinnabar before them */
+  content: ""; display: inline-block; width: 30px; height: 9px; margin-right: 12px; vertical-align: middle; background: var(--seal);
+  -webkit-mask: var(--brush-h-xs) center / 100% 100% no-repeat; mask: var(--brush-h-xs) center / 100% 100% no-repeat;
+}
+
+.hero-text { max-width: 820px; position: relative; z-index: 1; }
+.hero-description { font-size: 1.16rem; line-height: 1.58; color: var(--ink-2); margin-bottom: 1rem; }
+.hero-description.work-para { margin-bottom: var(--spacing-3); }
+.hero-buttons { display: flex; gap: var(--spacing-3); flex-wrap: wrap; margin-top: var(--spacing-5); }
+
+/* the photo, mounted like a hanging scroll: a paper mat and a thin ink line; it flips on hover or tap */
+.hero-side { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; }
+.hero-image { }
+.image-container { position: relative; }
+.image-container.photo-rect { width: 330px; height: 418px; }
+.flip-container { background: transparent; perspective: 1000px; cursor: pointer; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s ease-in-out; transform-style: preserve-3d; }
+.flip-container.show-back .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  padding: 9px; background: var(--card); border-radius: 6px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent), var(--shadow-large);
+}
+.flip-back { transform: rotateY(180deg); }
+.profile-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 2px; }
+.profile-image.formal-suit { object-position: center 8%; }
+
+/* the hero's flip: the paragraphs turn over to the research map on a click in empty space, and back (script.js) */
+.hero-flip { position: relative; perspective: 2400px; }
+.hero-flip-inner { position: relative; }
+.hero-face-back { position: absolute; inset: 0; }
+@keyframes hero-turn { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(90deg); } 50.001% { transform: rotateY(-90deg); } 100% { transform: rotateY(0deg); } }
+@keyframes hero-turn-back { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(-90deg); } 50.001% { transform: rotateY(90deg); } 100% { transform: rotateY(0deg); } }
+.hero-flip.turned .hero-flip-inner { animation: hero-turn-back 0.5s ease-in-out; will-change: transform; }
+.hero-flip.turned.show-back .hero-flip-inner { animation: hero-turn 0.5s ease-in-out; }
+.hero-flip:not(.show-back) .hero-face-back, .hero-flip.show-back .hero-face-front { pointer-events: none; }
+/* the sides swap at the turn's midpoint (Safari showed a turned-away side whose contents are layered) */
+.hero-face-front, .hero-face-back { transition: visibility 0s linear 0.25s; }
+/* pictures turn the card on a click; they never start a drag, and the map is never highlighted by a double click */
+.research-figure, .profile-image { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.hero-face-back { -webkit-user-select: none; user-select: none; }
+.hero-flip { -webkit-tap-highlight-color: transparent; }
+.hero-face-back, .hero-flip.show-back .hero-face-front { visibility: hidden; }
+.hero-flip.show-back .hero-face-back { visibility: visible; }
+.hero-face-front a { transition-property: color, border-color, background-color; }
+.flip-front, .flip-back { transition: visibility 0s linear 0.3s; }
+.flip-back, .flip-container.show-back .flip-front { visibility: hidden; }
+.flip-container.show-back .flip-back { visibility: visible; }
+.research-figure { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.research-figure.fig-dark, [data-theme="dark"] .research-figure.fig-light { display: none; }
+[data-theme="dark"] .research-figure.fig-dark { display: block; }
+
+/* paper links in the intro, each in its field's colour with its sign; the working paper plain until hovered */
+.amor-link, .conceptizer-link { color: var(--cs-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; transition-property: color, border-color; transition-duration: 150ms; }
+.amor-link:hover, .conceptizer-link:hover { color: var(--cs-ink); border-bottom-color: var(--cs); }
+.amor-link::after { content: " \2665"; }
+.amor-link.has-venue::after { content: none; }         /* AMOR's heart is written in the text, its venue right after it */
+.conceptizer-link::after { content: " \2605"; }
+.casual-link.butterfly-link { color: var(--mind-ink); }
+.casual-link.butterfly-link::after { content: " \1F98B"; }
+.casual-link.butterfly-link:hover { border-bottom-color: var(--mind); }
+.casual-link.scene-link { color: var(--cs-ink); }
+.casual-link.scene-link::after { content: " \21C4"; }
+.casual-link.scene-link:hover { border-bottom-color: var(--cs); }
+.casual-link.veil-link { color: inherit; border-bottom-color: transparent; }
+.casual-link.veil-link:hover { color: var(--mk-ink); border-bottom-color: var(--mk); }
+.casual-link.veil-link:hover::after { content: " \1F470"; }
+
+/* hover cards: a small card saying what each paper is, in its field's colour */
+.tip-wrap { position: relative; display: inline-block; }
+.tip-box {
+  position: absolute; bottom: calc(100% + 10px); left: 50%; width: min(300px, 80vw);
+  padding: var(--spacing-3) var(--spacing-4); border: 1.5px solid var(--tip-color); border-radius: var(--radius-lg);
+  background: var(--tip-bg); box-shadow: var(--shadow-medium); color: var(--ink-2);
+  font-size: var(--font-size-sm); font-weight: 400; line-height: 1.5; text-align: left;
+  opacity: 0; visibility: hidden; pointer-events: none; z-index: 20;
+  transform: translate(calc(-50% + var(--tip-shift, 0px)), 4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+.tip-box::after { content: ""; position: absolute; top: 100%; left: calc(50% - var(--tip-shift, 0px)); margin-left: -6px; border: 6px solid transparent; border-top-color: var(--tip-color); }
+.tip-box strong { color: var(--tip-ink); }
+.tip-star { color: var(--tip-color); margin-right: var(--spacing-2); }
+.tip-wrap:hover .tip-box, .tip-wrap:focus-within .tip-box { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--tip-shift, 0px)), 0); }
+#tip-amor, #tip-conceptizer, #tip-scene { --tip-color: var(--cs); --tip-ink: var(--cs-ink); }
+#tip-butterflies { --tip-color: var(--mind); --tip-ink: var(--mind-ink); }
+#tip-veil { --tip-color: var(--mk); --tip-ink: var(--mk-ink); }
+.tip-box { --tip-bg: color-mix(in srgb, var(--tip-color) 9%, var(--card)); }
+/* a long, wrapping phrase (the Veil line): script.js puts the card above the phrase's first line */
+.tip-wrap.tip-inline { display: inline; position: static; }
+.tip-wrap.tip-inline .tip-box { bottom: auto; transform: translateY(4px); }
+.tip-wrap.tip-inline .tip-box::after { left: var(--tip-arrow, 50%); }
+.tip-wrap.tip-inline .tip-box:not([data-placed]) { visibility: hidden !important; opacity: 0 !important; }
+.tip-wrap.tip-inline:hover .tip-box, .tip-wrap.tip-inline:focus-within .tip-box { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ----------------------------------------------------------------------------------------------- sections */
+.section { padding: 56px 0; position: relative; }
+.section:nth-child(even) { background-color: color-mix(in srgb, var(--paper-2) 28%, transparent); }
+.section-title {
+  position: relative; font-family: var(--font-serif); font-weight: 600; font-size: 2.45rem; line-height: 1.15;
+  letter-spacing: 0.01em; color: var(--ink); text-align: center; margin-bottom: 34px; padding-bottom: 14px;
+}
+.section-title::after {               /* one brush stroke in cinnabar under each title */
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 112px; height: 10px; transform: translateX(-50%);
+  background: var(--seal); opacity: 0.9;
+  -webkit-mask: var(--brush-h-m) center / 100% 100% no-repeat; mask: var(--brush-h-m) center / 100% 100% no-repeat;
+}
+
+/* ----------------------------------------------------------------------------------------------- publications */
+.pub-filter { display: none; justify-content: center; gap: 8px; flex-wrap: wrap; margin: -12px 0 22px; }
+.publications.has-filter + .pub-filter, .pub-filter.on { display: flex; }
+.pub-chip {
+  font: 500 0.85rem var(--font-body); color: var(--ink-2); background: transparent; cursor: pointer;
+  padding: 4px 14px; border-radius: var(--radius-full); border: 1.2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.pub-chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.publications { display: grid; gap: 22px; max-width: 1060px; margin: 0 auto; }
+.publications.scrolls {               /* past five papers the list scrolls inside its box */
+  max-height: 690px; overflow-y: auto; padding: 14px 10px 6px 4px; scrollbar-width: thin;
+  -webkit-mask: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent);
+          mask: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent);
+}
+.publication-item {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4);
+  padding: 20px 22px 16px 30px; border-radius: 10px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-small);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+.publication-item::before {           /* a brush stroke down the left edge, in the paper's field colour */
+  content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 7px; background: var(--c, var(--ink));
+  -webkit-mask: var(--brush-v-m) center / 100% 100% no-repeat; mask: var(--brush-v-m) center / 100% 100% no-repeat;
+}
+.publication-item.is-hidden { display: none; }
+.publication-item { cursor: pointer; }
+.publication-item:hover { transform: translateY(-2px); background-color: var(--c-bg, var(--card)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), var(--shadow-medium); }
+.publication-content { min-width: 0; }
+.publication-item h4 { font-size: 1.14rem; font-weight: 600; line-height: 1.35; margin-bottom: 3px; color: var(--ink); }
+.publication-title-link { color: var(--ink); text-decoration: none; transition: color var(--transition-fast); }
+.publication-item:hover .publication-title-link, .publication-title-link:hover { color: var(--c-ink, var(--ink)); }
+.publication-meta { color: var(--ink-3); font-size: 0.95rem; font-style: italic; margin-bottom: 3px; }
+.publication-description { color: var(--ink-2); font-size: 1.05rem; line-height: 1.5; }
+.publication-link { flex: none; color: var(--ink-3); padding: 8px; border-radius: var(--radius-md); transition: color var(--transition-fast), background-color var(--transition-fast); }
+.publication-link svg { width: 19px; height: 19px; display: block; }
+.publication-item:hover .publication-link { color: var(--c-ink, var(--ink)); }
+.publication-link:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+/* the corner tag: filled in the paper's colour for an accepted venue, outlined otherwise */
+.pub-tag {
+  font-family: var(--font-ui);
+  position: absolute; top: -0.7rem; left: 26px; padding: 0.12rem 0.7rem; border-radius: var(--radius-full);
+  border: 1.4px solid var(--c, var(--ink)); background: var(--card); color: var(--c-ink, var(--ink));
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.45;
+}
+.pub-tag-venue { background: var(--c, var(--ink)); color: var(--c-on, #fff); }
+/* a paper's words light up in its colour, with its sign, when its card is hovered */
+.amor-word, .conceptizer-word, .butterfly-word, .scene-word, .veil-word { transition: color var(--transition-fast); }
+.publication-item:hover .amor-word { color: var(--cs-ink); }
+.publication-item:hover .amor-word::after { content: " \2665"; }
+.publication-item:hover .conceptizer-word { color: var(--cs-ink); }
+.publication-item:hover .conceptizer-word::after { content: " \2605"; }
+.publication-item:hover .butterfly-word { color: var(--mind-ink); }
+.publication-item:hover .butterfly-word::after { content: " \1F98B"; }
+.publication-item:hover .scene-word { color: var(--cs-ink); }
+.publication-item:hover .scene-word::after { content: " \21C4"; }
+.publication-item:hover .veil-word { color: var(--mk-ink); }
+.publication-item:hover .veil-word::after { content: " \1F470"; }
+
+/* ----------------------------------------------------------------------------------------------- education */
+.education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--spacing-5); max-width: 1060px; margin: 0 auto; }
+.education-card { --c-frame: var(--c, var(--ink)); position: relative; text-align: center; border-radius: var(--radius-lg); background: var(--c-bg, var(--card)); box-shadow: 0 0 0 1.5px var(--c-frame); transition: transform var(--transition-normal); }
+.education-card:hover { transform: translateY(-3px); }
+.edu-inner { padding: 22px 26px 18px; }
+.education-header { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 6px; }
+.education-card h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+.education-gpa, .award-badge {
+  display: inline-block; padding: 1px 10px; border-radius: var(--radius-full); font-size: 0.74rem; font-weight: 700;
+  background: var(--c, var(--ink)); color: var(--c-on, #fff); white-space: nowrap; text-decoration: none;
+}
+a.award-badge:hover { text-decoration: underline; }
+.education-school { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.education-date { color: var(--ink-3); font-size: 0.86rem; margin-bottom: 8px; }
+.education-details { color: var(--ink-2); font-size: 1.04rem; line-height: 1.5; }
+.education-details p { margin-bottom: 4px; }
+/* on wide screens the two degrees are chevrons, the BS pointing into the MS, as in the figure */
+@media (min-width: 900px) {
+  .education-grid.chevrons { display: flex; gap: 0; align-items: stretch; }
+  .education-grid.chevrons .education-card { flex: 1 1 0; padding: 0; box-shadow: none; background: var(--c-frame); border-radius: 0; }
+  .education-grid.chevrons .edu-inner { height: calc(100% - 6px); margin: 3px; background: color-mix(in srgb, var(--c) 7%, var(--card)); padding: 22px 30px 18px; }
+  .education-grid.chevrons .education-card:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+  .education-grid.chevrons .education-card:first-child .edu-inner { border-radius: calc(var(--radius-lg) - 3px) 0 0 calc(var(--radius-lg) - 3px); clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 50%, calc(100% - 25px) 100%, 0 100%); padding-right: 56px; }
+  .education-grid.chevrons .education-card:last-child { margin-left: -20px; border-radius: 0 var(--radius-lg) var(--radius-lg) 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 26px 50%); }
+  .education-grid.chevrons .education-card:last-child .edu-inner { border-radius: 0 calc(var(--radius-lg) - 3px) calc(var(--radius-lg) - 3px) 0; clip-path: polygon(1px 0, 100% 0, 100% 100%, 1px 100%, 26px 50%); padding-left: 56px; }
+}
+
+/* ----------------------------------------------------------------------------------------------- experience */
+/* A line of ink down the middle, each stretch fading into the next position's colour (script.js sets --c-next and
+   --link-h); on wide screens the cards alternate and tuck into each other, so the line has little empty paper. */
+.timeline { position: relative; max-width: 1080px; margin: 0 auto; }
+.timeline-item { position: relative; padding-left: 52px; margin-bottom: 18px; }
+.timeline-item::before {
+  content: ""; position: absolute; left: 21px; top: 14px; width: 2.5px; height: var(--link-h, calc(100% + 18px));
+  background: linear-gradient(var(--c, var(--line)), var(--c-next, var(--c, var(--line)))); opacity: 0.75; border-radius: 2px;
+}
+.timeline-item:last-child::before { display: none; }
+.timeline-marker {                     /* an ink dab */
+  position: absolute; left: 14px; top: 7px; width: 16px; height: 16px; z-index: 1;
+  background: var(--c, var(--ink)); border: 3px solid var(--paper);
+  border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
+}
+.timeline-content {
+  position: relative; padding: 14px 18px 12px; border-radius: 10px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-small); transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.timeline-content::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 5px; background: var(--c, var(--ink));
+  -webkit-mask: var(--brush-v-m) center / 100% 100% no-repeat; mask: var(--brush-v-m) center / 100% 100% no-repeat;
+}
+.timeline-content:hover { transform: translateY(-2px); background-color: var(--c-bg, var(--card)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), var(--shadow-medium); }
+.timeline-content h3 { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 700; color: var(--ink); line-height: 1.18; margin-bottom: 3px; letter-spacing: 0.005em; }
+.timeline-company { color: var(--ink-2); font-family: var(--font-ui); font-weight: 600; font-size: 0.84rem; letter-spacing: 0.01em; }
+.timeline-company .pi, .timeline-company .lab { color: var(--c-ink, var(--ink)); }   /* a PI, or the lab (Mindworks) */
+.timeline-date { font-family: var(--font-serif); font-style: italic; color: var(--ink-3); font-size: 1rem; margin-bottom: 4px; }
+/* a brush line from each dot to its card, so the order and who-is-who stay clear when the cards tuck in */
+.timeline-content::after {
+  content: ""; position: absolute; top: 9px; left: -31px; width: 31px; height: 7px; background: var(--c, var(--ink)); opacity: 0.75;
+  -webkit-mask: var(--brush-h-xs) center / 100% 100% no-repeat; mask: var(--brush-h-xs) center / 100% 100% no-repeat;
+}
+.timeline-description { color: var(--ink-2); font-size: 1.04rem; line-height: 1.5; }
+@media (min-width: 900px) {
+  .timeline-item { width: 50%; padding: 0 40px 0 0; margin-bottom: 0; }
+  .timeline-item:nth-child(even) { margin-left: 50%; padding: 0 0 0 40px; }
+  .timeline-item + .timeline-item { margin-top: var(--tuck, -54px); }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-marker { left: auto; right: -8px; }
+  .timeline-item:nth-child(even) .timeline-marker { left: -8px; right: auto; }
+  .timeline-item::before { left: auto; right: -1px; }
+  .timeline-item:nth-child(even)::before { left: -1px; right: auto; }
+  .timeline-content::after { left: auto; right: -40px; width: 40px; }
+  .timeline-item:nth-child(even) .timeline-content::after { left: -40px; right: auto; }
+}
+
+/* ----------------------------------------------------------------------------------------------- contact */
+.contact .section-title { margin-bottom: 18px; }
+.contact-intro { text-align: center; color: var(--ink-2); margin-bottom: 18px; }
+.contact-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 12px; max-width: 980px; margin: 0 auto; }
+.contact-pill {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px 8px 10px; border-radius: var(--radius-full);
+  background: var(--card); box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; font-size: 0.94rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+.contact-pill .pill-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--seal) 12%, var(--card)); color: var(--seal-ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--seal) 35%, transparent); }
+.contact-pill .pill-icon svg { width: 15px; height: 15px; }
+.contact-pill small { color: var(--ink-3); font-size: 0.82rem; }
+.contact-pill:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--seal) 50%, transparent), var(--shadow-medium); color: var(--seal-ink); }
+.contact-pill:hover .pill-icon { background: var(--seal); color: #fff; }
+.contact-more { text-align: center; margin-top: 18px; color: var(--ink-2); font-size: 0.96rem; }
+.contact-more a { white-space: nowrap; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+.contact-more a:hover { color: var(--seal-ink); border-bottom-color: var(--seal); }
+.inline-link, .news-list a { white-space: nowrap; }   /* short links never split across two lines */
+@media (max-width: 359px) { .news-list a { white-space: normal; } }   /* the narrowest phones: a news title may wrap */
+
+/* ----------------------------------------------------------------------------------------------- footer */
+.footer { position: relative; overflow: hidden; padding: 96px 0 22px; text-align: center; background: transparent; }
+.footer-scroll {                       /* the scroll's other end closes the page: the visitor's chosen painting */
+  position: absolute; left: 50%; top: 4px; height: 86px; aspect-ratio: var(--painting-ratio); transform: translateX(-28%);
+  background: var(--landscape); opacity: calc(var(--land-op) * 0.38); pointer-events: none;
+  -webkit-mask: var(--painting) center / 100% 100% no-repeat;
+          mask: var(--painting) center / 100% 100% no-repeat;
+}
+[data-painting="qianli"] .footer-scroll {   /* the coloured scroll on its silk, fading into the paper at every edge */
+  background: var(--painting) center / 100% 100% no-repeat; opacity: 0.42;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent),
+                linear-gradient(0deg, transparent, #000 34%, #000 66%, transparent);
+  -webkit-mask-composite: source-in;
+          mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent),
+                linear-gradient(0deg, transparent, #000 34%, #000 66%, transparent);
+          mask-composite: intersect;
+}
+.footer p { position: relative; color: var(--ink-3); font-size: 0.86rem; }
+.footer .credit { font-size: 0.76rem; margin-top: 2px; }
+.footer .credit a { color: inherit; }
+
+/* ----------------------------------------------------------------------------------------------- paper pages */
+.paper-page main { max-width: 900px; margin: 0 auto; padding: 100px var(--spacing-6) 30px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); text-decoration: none; font-size: 0.92rem; margin-bottom: 18px; }
+.back-link:hover { color: var(--seal-ink); }
+.paper-head { position: relative; padding: 28px 30px 22px 36px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--shadow-small); }
+.paper-head::before { content: ""; position: absolute; left: 12px; top: 18px; bottom: 18px; width: 8px; background: var(--c, var(--ink)); -webkit-mask: var(--brush-v-m) center / 100% 100% no-repeat; mask: var(--brush-v-m) center / 100% 100% no-repeat; }
+.paper-head .pub-tag { position: static; display: inline-block; margin-bottom: 10px; }
+.paper-head h1 { font-family: var(--font-serif); font-weight: 600; font-size: 2.15rem; line-height: 1.18; color: var(--ink); margin-bottom: 12px; }
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; color: var(--ink-2); font-size: 0.93rem; margin-bottom: 16px; }
+.paper-meta strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.paper-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.paper-section { margin-top: 26px; }
+.paper-section h2 { font-family: var(--font-serif); font-weight: 600; font-size: 1.6rem; color: var(--ink); margin-bottom: 8px; }
+.paper-abstract p { color: var(--ink-2); line-height: 1.7; }
+.paper-abstract p + p { margin-top: 10px; }
+.paper-pdf embed { width: 100%; height: 760px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+.paper-pdf .note { margin-top: 8px; color: var(--ink-3); font-size: 0.86rem; }
+.paper-facts { margin-top: 22px; color: var(--ink-3); font-size: 0.9rem; }
+.paper-facts a { color: var(--ink-2); }
+
+/* ----------------------------------------------------------------------------------------------- motion */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ----------------------------------------------------------------------------------------------- desktop */
+@media (min-width: 769px) {
+  .hero-flip-inner { min-height: 250px; }      /* room for the research map on the back */
+}
+
+/* ----------------------------------------------------------------------------------------------- tablets and phones */
+@media (max-width: 1024px) {
+  .image-container.photo-rect { width: 290px; height: 380px; }
+  .nav-links { gap: var(--spacing-5); }
+}
+@media (max-width: 768px) {
+  .nav-container { height: 58px; padding: 0 var(--spacing-4); }
+  .nav-role { display: none; }
+  .nav-links {
+    position: fixed; top: 58px; left: 0; right: 0; z-index: 999; flex-direction: column; align-items: flex-start; gap: var(--spacing-4);
+    padding: var(--spacing-5) var(--spacing-6) var(--spacing-6); background: var(--paper); box-shadow: var(--shadow-large);
+    transform: translateY(-110%); opacity: 0; visibility: hidden; transition: all var(--transition-normal);
+    max-height: calc(100vh - 58px); overflow-y: auto;
+  }
+  .nav-links.mobile-open { transform: translateY(0); opacity: 1; visibility: visible; }
+  .nav-link { font-size: 1.05rem; }
+  .mobile-menu-toggle { display: flex; z-index: 1001; }
+  body.menu-open { overflow: hidden; }
+
+  .container { padding: 0 var(--spacing-4); }
+  .hero { --band-w: 1000px; padding-top: 80px; }
+  .hero-content { grid-template-columns: 1fr; gap: var(--spacing-5); }
+  .hero-image { order: -1; margin: 0 auto; padding-top: 0; }
+  .image-container.photo-rect { width: 240px; height: 320px; }
+  .name-row { justify-content: center; gap: 8px 12px; }
+  .hero-name { font-size: 3.1rem; text-align: center; }
+  .hero-social { width: 100%; justify-content: center; margin-left: 0; }
+  .principle { text-align: center; font-size: 1.3rem; }
+  .principle::before { display: none; }
+  .principle::after { -webkit-mask-size: 100% 150%; mask-size: 100% 150%; }   /* two lines: a taller wash */
+  .hero-description { font-size: 1rem; }
+  .hero-buttons { justify-content: center; }
+  .hero-face-back { display: none; }          /* phones: the hero doesn't flip (a wide map doesn't suit a tall screen) */
+  .hero-flip .hero-flip-inner { animation: none !important; }
+
+  .section { padding: 42px 0; }
+  .section-title { font-size: 2rem; margin-bottom: 26px; }
+  .publication-item { padding: 18px 16px 14px 26px; }
+  /* phones: a tap on the card opens the paper's own page; the link stays only for screen readers */
+  .publication-link { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+  .education-grid { grid-template-columns: 1fr; }
+  .paper-page main { padding-top: 78px; }
+  .paper-head { padding: 22px 18px 18px 30px; }
+  .paper-head h1 { font-size: 1.7rem; }
+  .paper-pdf embed { height: 520px; }
+  .paper-actions .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .hero-name { font-size: 2.7rem; }
+  .signature .seal { --seal-size: 40px; }
+  .btn { padding: 0.6rem 1rem; font-size: 0.92rem; }
+  .contact-pill { font-size: 0.9rem; }
+}
+
+/* ----------------------------------------------------------------------------------------------- the painting picker */
+.paint-picker { position: relative; }
+.paint-toggle {
+  display: flex; align-items: center; gap: 7px; border: none; background: none; cursor: pointer; color: var(--ink-2);
+  padding: 6px 9px; border-radius: var(--radius-md); font-family: var(--font-kai); font-size: 0.98rem; letter-spacing: 0.04em;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.paint-toggle svg { width: 17px; height: 17px; }
+.paint-toggle:hover, .paint-picker.open .paint-toggle { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.paint-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); width: 320px; padding: 10px; border-radius: 12px; z-index: 1100;
+  background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--shadow-large);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+.paint-picker.open .paint-menu { opacity: 1; visibility: visible; transform: none; }
+.paint-menu-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 2px 6px 6px; }
+.paint-menu button {
+  display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; padding: 8px 10px 8px 14px;
+  border-radius: 8px; position: relative; color: var(--ink);
+}
+.paint-menu button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.paint-menu button b { display: block; font-family: var(--font-kai); font-weight: 400; font-size: 1.18rem; letter-spacing: 0.06em; }
+.paint-menu button span { display: block; font-size: 0.78rem; color: var(--ink-3); line-height: 1.35; }
+.paint-menu button[aria-checked="true"]::before {
+  content: ""; position: absolute; left: 3px; top: 10px; bottom: 10px; width: 5px; background: var(--seal);
+  -webkit-mask: var(--brush-v-s) center / 100% 100% no-repeat; mask: var(--brush-v-s) center / 100% 100% no-repeat;
+}
+
+/* ----------------------------------------------------------------------------------------------- news */
+/* under the photo: only the latest, one line, linking to the News section */
+.news-latest {
+  display: block; width: 340px; padding: 11px 16px 10px; border-radius: 10px; text-decoration: none; color: var(--ink-2);
+  background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: 0 0 0 1px var(--line), var(--shadow-small);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.news-latest:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--seal) 45%, transparent), var(--shadow-medium); }
+.news-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-weight: 600; font-size: 1.22rem; color: var(--ink); line-height: 1.2; margin-bottom: 4px; }
+.news-title::after { content: ""; flex: 1; height: 6px; background: var(--seal); opacity: 0.55; -webkit-mask: var(--brush-h-line) center / 100% 100% no-repeat; mask: var(--brush-h-line) center / 100% 100% no-repeat; }
+.news-line { display: block; font-size: 1.08rem; line-height: 1.45; }
+.news-line time { font-style: italic; color: var(--ink-3); margin-right: 4px; }
+.news-line strong { color: var(--cs-ink); }
+.amor-heart { color: var(--cs-ink); }              /* AMOR's heart in AMOR's blue, wherever the news says it */
+.news-all { display: block; margin-top: 5px; font: 600 0.7rem var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--seal-ink); }
+.news-venue { display: inline-flex; padding: 0 7px; border-radius: 99px; background: var(--cs); color: #fff; font: 700 0.72rem/1.55 var(--font-ui); letter-spacing: 0.06em; vertical-align: 1px; }
+/* the shine on what matters most: a slow sweep of light across ICLR 2027 */
+.news-latest .news-venue, .news-top .news-venue {
+  position: relative; overflow: hidden; background: var(--cs); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mk) 55%, transparent);
+}
+@keyframes news-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+/* the News section: two or three in view, the rest a scroll away */
+.news-section .section-title { margin-bottom: 22px; }
+.news-section .news-list {
+  list-style: none; max-width: 760px; margin: 0 auto; max-height: 11.4rem; overflow-y: auto; scrollbar-width: thin;
+  padding: 6px 18px; border-radius: 10px; background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: 0 0 0 1px var(--line), var(--shadow-small);
+}
+.news-section .news-list li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 10px; padding: 10px 0; font-size: 1.1rem; line-height: 1.45; color: var(--ink-2); border-top: 1px dashed var(--line); }
+.news-section .news-list li:first-child { border-top: none; }
+.news-section .news-list time { font-style: italic; color: var(--ink-3); }
+.news-section .news-list a { color: var(--c-ink, var(--ink)); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c, var(--ink)) 35%, transparent); }
+.news-section .news-list a:hover { border-bottom-color: var(--c, var(--ink)); }
+
+@media (max-width: 1024px) {
+  .news-latest { width: 290px; }
+}
+@media (max-width: 768px) {
+  .hero-side { display: contents; }            /* phones: the photo first, then the text, then the news */
+  .news-latest { width: 100%; max-width: 440px; order: 1; margin: 0 auto; }
+  .news-section .news-list li { grid-template-columns: 5rem 1fr; font-size: 1.02rem; }
+  .paint-picker { width: 100%; }
+  .paint-toggle { width: 100%; justify-content: flex-start; }
+  .paint-menu { position: static; width: 100%; box-shadow: none; padding: 4px 0 0; display: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+  .paint-picker.open .paint-menu { display: block; }
+  .timeline-content::after { left: -31px; width: 31px; }
+  .page-scroll { height: 46vh; width: calc(46vh * var(--painting-ratio)); }
+}
+
+/* ----------------------------------------------------------------------------------------------- past lives */
+.past { margin: 0.1rem 0 0.4rem; }
+.past-toggle {                        /* quiet: a line of text with a small chevron, not a button that asks to be clicked;
+                                         the hit area stays roomy (padding), and a near miss never flips the hero */
+  display: inline-flex; align-items: center; gap: 9px; cursor: pointer; padding: 6px 12px 6px 0; border: none; background: none;
+  font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.16rem; color: var(--ink-2);
+  transition: color var(--transition-fast);
+}
+.past-toggle:hover { color: var(--seal-ink); }
+.past-toggle { position: relative; }
+.past-toggle::after { content: ""; position: absolute; inset: -6px -14px -6px -8px; }   /* a near miss opens it, not the map */
+.past-toggle:hover span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.past-chev { width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform var(--transition-fast); margin: 0 2px 0 -3px; }
+.past.open .past-chev { transform: rotate(45deg); margin-top: -4px; }
+.past-short { list-style: none; margin: 2px 0 0; padding: 0; }
+.past-short li { position: relative; padding-left: 20px; color: var(--ink-2); line-height: 1.6; font-size: 1.14rem; }
+.past-short li::before { content: ""; position: absolute; left: 2px; top: 0.66em; width: 9px; height: 5px; background: var(--ink-3);
+  -webkit-mask: var(--brush-h-xs) center / 100% 100% no-repeat; mask: var(--brush-h-xs) center / 100% 100% no-repeat; }
+.past.open .past-short { display: none; }
+.past-full { margin-top: 10px; }
+
+/* the news that matters most shines a little: a slow sweep of light across ICLR 2027 */
+.news-top { position: relative; }
+.news-top .news-venue {
+  position: relative; overflow: hidden; background: var(--cs); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mk) 55%, transparent);
+}
+@keyframes news-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.news-top a { font-size: 1rem; }
+
+/* ----------------------------------------------------------------------------------------------- the research map
+   An Easter egg in the left column: a click in empty space turns the paragraphs over to the map, at the column's
+   full width; the column grows to the map's height and pushes what follows down, so nothing is covered. */
+@media (min-width: 769px) {
+  .hero-flip.map-shape .hero-flip-inner { aspect-ratio: 1597 / 1000; }   /* set at the turn's midpoint (script.js) */
+  .hero-flip-inner { will-change: transform; }      /* its layer is ready before the first click (no pause in Safari) */
+  .hero-face-back { padding: 8px 10px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--shadow-medium); }
+  .hero-face-back .research-figure { object-position: center; }
+}
+
+
+/* ----------------------------------------------------------------------------------------------- the colour rule
+   In the intro, colour marks the three fields where it names them (the legend: Computer
+   Science, Marketing, Cognitive Science), the PIs and the papers; the rest of the intro is ink.
+   The sections keep the research figure's colour per stage: Education (Ohio State,
+   UChicago), Experience (the pre-doc, the Epley and Mindworks positions, Dr. Reed, teaching) and the papers. */
+
+/* An alternative with no field colours at all (<html data-palette="ink">): every paper, venue and PI in ink.
+   Shown on _design/drafts/no-colour.html for comparison. */
+[data-palette="ink"] { --cs: #3B3833; --cs-ink: #2E2B27; --mk: #3B3833; --mk-ink: #2E2B27; --mind: #3B3833; --mind-ink: #2E2B27; --plain: #8A8276; }
+
+/* the seal stamped on the two buttons: white on the red Download CV, cinnabar on Get in Touch */
+.btn-sealed .seal { --seal-size: 19px; }
+.btn-primary.btn-sealed .seal { background: #fff; }
+.btn-outline.btn-sealed .seal { background: var(--seal); }
+.btn-outline.btn-sealed:hover .seal { background: #fff; }
+
+/* the flip and the photo can be turned with the keyboard; a click should not leave a box around the text */
+.hero-flip:focus, .flip-container:focus { outline: none; }
+.hero-flip:focus-visible, .flip-container:focus-visible { outline: 2px solid color-mix(in srgb, var(--seal) 60%, transparent); outline-offset: 6px; border-radius: 6px; }
+
+
+/* ----------------------------------------------------------------------------------------------- the hero's two columns The text column sets the height; the photo fills whatever the column
+   leaves above the one-line news, so the two columns always end on one line: closed, with "Long, long ago" open, or
+   with the research map turned over. The painting along the foot follows straight after. */
+@media (min-width: 769px) {
+  .hero-content { align-items: stretch; }
+  .hero-left { display: flex; flex-direction: column; }
+  .hero-left .principle { align-self: flex-start; }        /* the wash hugs the words, not the column */
+  .hero-left .hero-buttons { margin-top: auto; padding-top: 1.1rem; }
+  .hero-side { width: var(--photo-w); justify-content: flex-start; gap: 12px; padding-top: 6px; }
+  .hero-image { flex: 1 1 0; display: flex; min-height: var(--photo-min); max-height: var(--photo-max); }
+  .image-container.photo-rect { width: 100%; height: auto; flex: 1; }
+  .hero { --photo-w: 350px; --photo-min: 340px; --photo-max: 640px; }
+}
+/* the news under the photo: one line, the whole box a link to the News section */
+.news-latest { display: flex; align-items: center; gap: 10px; width: auto; padding: 10px 14px; }
+.news-kicker { flex: none; font: 600 0.68rem var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--seal-ink);
+  padding-right: 10px; border-right: 1px solid var(--line); line-height: 1.6; }
+.news-latest .news-line { flex: 1; font-size: 1.02rem; line-height: 1.35; }
+.news-arrow { flex: none; color: var(--seal-ink); font-size: 1rem; transition: transform var(--transition-fast); }
+.news-latest:hover .news-arrow { transform: translateX(3px); }
+
+/* the painting rises a little into the space under the buttons, so more of it shows on the first screen */
+[data-painting="streams"] { --painting-overlap: 0.2; }
+[data-painting="qingming"] { --painting-overlap: 0.06; }
+[data-painting="qianli"] { --painting-overlap: 0.04; }
+
+/* shorter laptop windows: a touch tighter, so the painting still shows on the first screen; the text stays at a
+   comfortable reading size (tried smaller: too small) */
+@media (min-width: 769px) and (max-height: 860px) {
+  .hero { padding-top: 80px; --photo-min: 300px; }
+  .hero-name { font-size: clamp(3.4rem, 5.6vw, 4.9rem); }
+  .principle { font-size: clamp(1.4rem, 2.3vw, 1.8rem); margin: 8px 0 14px -14px; }
+  .hero-description { font-size: 1.16rem; line-height: 1.52; margin-bottom: 0.75rem; }
+  .past-short li { font-size: 1.12rem; line-height: 1.5; }
+  .hero-flip-inner { min-height: 0; }
+}
+@media (min-width: 769px) and (max-height: 700px) {
+  .hero { padding-top: 76px; --photo-min: 270px; }
+  .hero-description { margin-bottom: 0.6rem; }
+  .hero-left .hero-buttons { padding-top: 0.8rem; }
+}
+@media (max-width: 1024px) and (min-width: 769px) {
+  .hero { --photo-w: 290px; }
+}
+@media (max-width: 768px) {
+  .news-latest { width: 100%; max-width: 440px; }
+}
+
+/* large screens: a little more of the width used (a bigger photo, a larger painting), side margins still generous */
+@media (min-width: 1600px) {
+  .container { max-width: 1420px; }
+  .hero { --photo-w: 400px; --band-w: min(calc(100vw + 240px), 2400px); }
+}
+
+/* ----------------------------------------------------------------------------------------------- one row of three boxes Resume, Get in Touch and Recent news sit in one row at the foot of the text column, on top of
+   the painting's upper edge; the photo takes the whole right column, its foot level with the row. Text a touch smaller (it reads less crowded; same line spacing). */
+.news-venue { margin-left: 0.3em; }
+.hero-buttons { align-items: center; gap: 12px; }
+.hero-buttons .news-latest { margin-left: 18px; padding: 9px 14px; }
+.hero-buttons .btn-outline { background: color-mix(in srgb, var(--card) 92%, transparent); }
+.hero-buttons .news-latest .news-line { font-size: 1rem; white-space: nowrap; }
+.news-kicker { letter-spacing: 0.12em; }
+@media (min-width: 769px) {
+  .hero { --photo-w: 380px; --band-tuck: 84px; --band-drift: 90px; padding-bottom: calc(var(--band-h) - var(--band-tuck) + var(--band-drift)); }
+  .hero-scroll { bottom: var(--band-drift); }      /* room below it to glide down into as the page scrolls */
+  [data-painting="qingming"] .hero, [data-painting="qianli"] .hero { --band-tuck: 64px; }
+  .hero-side { gap: 0; }
+  .hero-image { max-height: none; }
+  .hero-description { font-size: 1.1rem; }
+  .past-short li { font-size: 1.07rem; }
+  .principle { font-size: clamp(1.4rem, 2.25vw, 1.8rem); }
+}
+@media (min-width: 769px) and (max-height: 860px) {
+  .hero-description { font-size: 1.08rem; }
+  .past-short li { font-size: 1.05rem; }
+  .principle { font-size: clamp(1.35rem, 2.15vw, 1.68rem); }
+}
+@media (min-width: 1600px) { .hero { --photo-w: 430px; } }
+@media (max-width: 1100px) and (min-width: 769px) {
+  .hero-buttons .news-latest { margin-left: 0; }        /* wraps under the two buttons on narrower screens */
+}
+@media (max-width: 768px) {
+  .hero-buttons .news-latest { margin: 4px auto 0; }
+  .hero-buttons .news-latest .news-line { white-space: normal; }
+}
+.news-bang { margin-left: 0.18em; font-weight: 600; color: var(--ink); }
+
+/* "Long, long ago…": the arrow in the seal's red, nudging gently until the section has been opened once */
+.past-chev { color: var(--seal); border-right-width: 2px; border-bottom-width: 2px; }
+.past:not(.seen) .past-chev { animation: past-nudge 2.8s ease-in-out 1.2s infinite; }
+@keyframes past-nudge { 0%, 62%, 100% { translate: 0 0; } 74% { translate: 5px 0; } 86% { translate: 0 0; } }
+
+/* Get in Touch on hover: red with white text (a later rule had kept its background white, so the text vanished) */
+.hero-buttons .btn-outline:hover { background: var(--seal); border-color: var(--seal); color: #fff; }
+/* the date in the Recent news box */
+.news-date { font-style: italic; color: var(--ink-3); margin-right: 0.25em; }
+
+/* ----------------------------------------------------------------------------------------------- the photo, mounted The picture sits on warm silk (絹) with a
+   soft sheen and a fine weave, inside a frame painted with the brush: four strokes of ink, dry at the edges, running a
+   little past the corners. No rollers (a handscroll's is at its left end, a hanging scroll's at its foot), and the
+   mount belongs to each face, so it turns with the photo. */
+.flip-front, .flip-back, .mount {                 /*.mount: the same mounting for the photos on Fun Facts */
+  padding: 16px 14px 15px; border-radius: 2px;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.16) 66%, rgba(255, 255, 255, 0) 88%),
+    repeating-linear-gradient(0deg, rgba(120, 98, 62, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120, 98, 62, 0.04) 0 1px, transparent 1px 3px),
+    #ECE1CA;                                    /* 絹 warm silk, a little deeper than the page */
+  box-shadow: 0 0 0 1px rgba(90, 70, 40, 0.16), 0 14px 28px -16px rgba(40, 30, 15, 0.42);
+}
+.profile-image { border: none; border-radius: 0; box-shadow: none; }
+/* the painted frame: four brush strokes of ink around the picture (top and bottom on one layer, the sides on the
+   other), tapering at their ends and running a little past the corners, the way a frame is brushed on paper */
+.flip-front::before, .flip-front::after, .flip-back::before, .flip-back::after, .mount::before, .mount::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 1; background: rgba(36, 30, 23, 0.84);
+}
+.flip-front::before, .flip-back::before, .mount::before {        /* top and bottom */
+  top: 12px; bottom: 9px; left: 7px; right: 6px;
+  -webkit-mask: var(--brush-h-frame) left top / 100% 7px no-repeat, var(--brush-h-frame) left bottom / 100% 8px no-repeat;
+          mask: var(--brush-h-frame) left top / 100% 7px no-repeat, var(--brush-h-frame) left bottom / 100% 8px no-repeat;
+}
+.flip-front::after, .flip-back::after, .mount::after {          /* left and right */
+  top: 9px; bottom: 6px; left: 10px; right: 9px;
+  -webkit-mask: var(--brush-v-frame) left top / 7px 100% no-repeat, var(--brush-v-frame) right top / 8px 100% no-repeat;
+          mask: var(--brush-v-frame) left top / 7px 100% no-repeat, var(--brush-v-frame) right top / 8px 100% no-repeat;
+}
+
+/* The paintings start where the script will put them, so nothing slides on load: the hero's at its right end (the
+   handscroll's beginning), the page-wide copy likewise (script.js takes over as soon as it runs) */
+.hero-scroll { transform: translate3d(0, 0, 0); }
+.page-scroll { transform: translate3d(0, 0, 0); }
+@media (max-width: 768px) {
+  .page-scroll { transform: translate3d(0, 0, 0); }
+}
+/* pages without a hero (the papers, fun facts) show the page-wide painting from the start */
+body:not(:has(.hero)) .page-scroll { --page-fade: 1; }
+
+/* ----------------------------------------------------------------------------------------------- fun facts Each story reads like a scene of a handscroll: the title in ink over a short
+   cinnabar stroke, its icon in a brush-drawn ring, the text beside a photo mounted like the photo on the home page
+   (silk, four strokes of ink), the sides alternating; the four photographs mounted in a row. */
+.facts-page main { max-width: 1080px; }
+.mount { position: relative; }
+.mount img { display: block; width: 100%; height: auto; }
+.facts-head { text-align: center; margin: 6px 0 8px; }
+.facts-head .section-title { margin-bottom: 14px; }
+.facts-sub { font-family: var(--font-serif); font-style: italic; font-size: 1.22rem; color: var(--ink-2); }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; margin: 64px 0; }
+.story.reverse { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }   /* the photo keeps the wider side */
+.story.reverse .story-text { order: 2; }
+.story.wide { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.story.wide .story-text { max-width: 720px; margin: 0 auto; text-align: center; }
+.story.wide .story-head { justify-content: center; }
+.story.wide h2::after { left: 50%; transform: translateX(-50%); }
+.story-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.story-icon { position: relative; flex: none; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; color: var(--ink-2); }
+.story-icon::before {                 /* a brush-drawn ring, as the social icons */
+  content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.6;
+  -webkit-mask: var(--brush-ring-s) center / 100% 100% no-repeat; mask: var(--brush-ring-s) center / 100% 100% no-repeat;
+}
+.story-icon svg { width: 20px; height: 20px; }
+.story h2 { position: relative; font-family: var(--font-serif); font-weight: 600; font-size: 1.95rem; line-height: 1.15; color: var(--ink); padding-bottom: 11px; }
+.story h2::after {                    /* a short cinnabar stroke under each title */
+  content: ""; position: absolute; left: 0; bottom: 0; width: 76px; height: 8px; background: var(--seal); opacity: 0.9;
+  -webkit-mask: var(--brush-h-s) center / 100% 100% no-repeat; mask: var(--brush-h-s) center / 100% 100% no-repeat;
+}
+.story-text p { font-size: 1.14rem; line-height: 1.78; color: var(--ink-2); }
+.story-text p + p { margin-top: 12px; }
+.story-media { margin: 0; }
+.story-caption { margin-top: 12px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; color: var(--ink-3); }
+/* the carousels: the photo slides inside its mount; brush-ringed buttons; dots, the current one a cinnabar dash */
+.carousel-window { position: relative; overflow: hidden; }
+.carousel-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.carousel-track img { flex: 0 0 100%; min-width: 100%; }
+.carousel-button {
+  position: absolute; top: 50%; z-index: 2; width: 40px; height: 40px; transform: translateY(-50%); display: flex;
+  align-items: center; justify-content: center; border: none; border-radius: 50%; cursor: pointer; color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 84%, transparent); transition: color var(--transition-fast), background var(--transition-fast);
+}
+.carousel-button::before {
+  content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.55;
+  -webkit-mask: var(--brush-ring-s) center / 100% 100% no-repeat; mask: var(--brush-ring-s) center / 100% 100% no-repeat;
+}
+.carousel-button svg { width: 18px; height: 18px; }
+.carousel-button:hover { color: var(--seal); background: var(--paper); }
+.carousel-prev { left: 24px; }
+.carousel-next { right: 24px; }
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.carousel-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 4px; cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 24%, transparent); transition: width 0.25s ease, background 0.25s ease; }
+.carousel-dot.active { width: 26px; background: var(--seal); }
+.photo-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.photo-row .mount { transition: transform var(--transition-normal); }
+.photo-row .mount:hover { transform: translateY(-4px); }
+.facts-back { text-align: center; margin: 46px 0 8px; }
+@media (max-width: 900px) {
+  .story { grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 46px 0; }
+  .story.reverse { grid-template-columns: minmax(0, 1fr); }
+  .story.reverse .story-text { order: 0; }
+  .photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .story h2 { font-size: 1.6rem; }
+  .story-icon { width: 40px; height: 40px; }
+  .story-text p { font-size: 1.06rem; }
+  .carousel-prev { left: 18px; } .carousel-next { right: 18px; }
+  .carousel-button { width: 34px; height: 34px; }
+  .photo-row { gap: 14px; }
+}
+
+/* the ICLR tag's shine: a soft highlight sliding across, moved by the compositor (smooth in Safari too) */
+.news-latest .news-venue::after, .news-top .news-venue::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  animation: news-shine 3.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .news-latest .news-venue::after, .news-top .news-venue::after { animation: none; } }
+
+/* the entry: the hero's two columns fade up as two pieces once the fonts are
+   ready (the <head> script), so nothing arrives word by word; only opacity and transform, which the compositor moves */
+.js-fade .hero-left, .js-fade .hero-side { opacity: 0; transform: translate3d(0, 10px, 0); }
+.js-fade.hero-in .hero-left, .js-fade.hero-in .hero-side { opacity: 1; transform: none; transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.js-fade.hero-in .hero-side { transition-delay: 0.1s; }
+.js-fade .hero-side, .js-fade.hero-in .hero-side { transform: none; }   /* the photo fades without sliding (moving, a photo is
+                                                                    drawn with a quick shrink that made a wavy pattern) */
+.reveal { opacity: 0; transform: translate3d(0, 18px, 0); }
+.reveal.in { opacity: 1; transform: none; transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .js-fade .hero-left, .js-fade .hero-side, .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* the map's side is drawn from the start, only transparent until the turn's midpoint, so showing it is an opacity
+   switch the compositor makes (its first drawing used to cost a frame mid-turn, Safari above all) */
+@media (min-width: 769px) {
+  .hero-face-back { visibility: visible; opacity: 0; will-change: opacity; transition: opacity 0s linear 0.25s; }
+  .hero-flip.show-back .hero-face-back { opacity: 1; }
+}

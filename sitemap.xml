@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://haoranzhengraul.github.io/</loc>
+    <lastmod>2025-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Conceptizer Paper - HTML -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/conceptizer.html</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Conceptizer Paper - PDF -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/Conceptizer-Next-Token-Prediction-Is-Not-All-You-Need.pdf</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- AMOR Paper - HTML -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/amor.html</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- AMOR Paper - PDF -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/When-to-Think-Fast-and-Slow-AMOR-Adaptive-Entropy-Gate-for-Hybrid-Models.pdf</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Butterflies Paper - HTML -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/butterflies.html</loc>
+    <lastmod>2025-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/veil.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Butterflies Paper - PDF -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/Do-AIs-Dream-of-Electric-Butterflies-Benchmarking-LLM-Consciousness-via-Theory-Grounded-Self-Reports.pdf</loc>
+    <lastmod>2025-10-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- SCENE Paper - HTML -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/scene.html</loc>
+    <lastmod>2025-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- SCENE Paper - PDF -->
+  <url>
+    <loc>https://haoranzhengraul.github.io/papers/SCENE-Evaluating-Explainable-AI-Techniques-Using-Soft-Counterfactuals.pdf</loc>
+    <lastmod>2025-10-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

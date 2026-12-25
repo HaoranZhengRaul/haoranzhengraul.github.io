@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Fun Facts - Haoran Zheng</title>
+    <!-- the fonts come from the site itself; the ones the first screen needs are asked for at once -->
+    <link rel="preload" href="/assets/fonts/eb-garamond-normal-latin-88e225.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/eb-garamond-italic-latin-0d5502.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin-54a41f.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/inter-normal-latin-988aaa.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/ma-shan-zheng-normal-text-7b22b0.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/zhi-mang-xing-normal-text-b839b7.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/liu-jian-mao-cao-normal-text-33dec3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/lxgw-wenkai-tc-normal-text-f196cb.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261221">
+    <script>(function () { var d = document.documentElement, all = ['qingming', 'streams', 'qianli'], p = null, ls = null, now = Date.now();
+        try { ls = window.localStorage; p = ls.getItem('painting-choice'); } catch (e) {}
+        if (all.indexOf(p) < 0) {   // no painting picked: one drawn with equal odds per visit (every tab; a new draw after an hour away)
+            p = null;
+            try { if (now - (+ls.getItem('painting-draw-at') || 0) < 3600000) p = ls.getItem('painting-draw'); } catch (e) {}
+            if (all.indexOf(p) < 0) p = all[Math.floor(Math.random() * 3)];
+            try { ls.setItem('painting-draw', p); ls.setItem('painting-draw-at', String(now)); } catch (e) {} }
+        d.setAttribute('data-theme', 'light');
+        d.setAttribute('data-painting', p); })();</script>
+    <!-- the painting, asked for at once at high priority, as Safari does by itself (Chrome otherwise finds it only in the
+         stylesheet, at low priority); after the fonts, so the text is not held up; the ink paintings load as CSS masks do
+         (CORS), so it stays one download -->
+    <script>(function () { var p = document.documentElement.getAttribute('data-painting'), l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; if (p !== 'qianli') l.crossOrigin = 'anonymous';
+        var f = { streams: 'streams-and-mountains', qingming: 'qingming-rainbow-bridge', qianli: 'qianli-jiangshan' }[p]; if (!f) return;
+        l.href = '/assets/IMG/' + f + '.webp'; document.head.appendChild(l); })();</script>
+    <link rel="stylesheet" href="/styles.css?v=20261224c">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/IMG/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/IMG/favicon-32x32.png">
+</head>
+<body class="paper-page facts-page">
+    <div class="page-scroll" aria-hidden="true"></div>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="nav-brand" aria-label="Haoran Zheng, AI Researcher: home">
+                <span class="seal" aria-hidden="true"></span>
+                <span class="nav-cn" lang="zh-Hans">郑昊然</span>
+                <span class="nav-role">AI Researcher</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#research" class="nav-link">Research</a>
+                <a href="/#news" class="nav-link">News</a>
+                <a href="/#education" class="nav-link">Education</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+                <div class="paint-picker" id="paint-picker">
+                    <button class="paint-toggle" id="paint-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Choose the painting">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mountain" aria-hidden="true" class="lucide lucide-mountain"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg><span class="paint-current" lang="zh-Hant"></span>
+                    </button>
+                    <div class="paint-menu" role="menu" aria-label="The painting behind the page">
+                        <p class="paint-menu-title">The painting behind the page</p>
+                        <button role="menuitemradio" data-painting="streams"><b lang="zh-Hant">溪山無盡</b><span>Streams and Mountains without End · c. 1100&ndash;1150</span></button>
+                        <button role="menuitemradio" data-painting="qingming"><b lang="zh-Hant">清明上河圖</b><span>Along the River During the Qingming Festival · Zhang Zeduan, 12th c.</span></button>
+                        <button role="menuitemradio" data-painting="qianli"><b lang="zh-Hant">千里江山圖</b><span>A Thousand Li of Rivers and Mountains · Wang Ximeng, 1113</span></button>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main role="main">
+        <a href="/#contact" class="back-link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Back to Main Site</a>
+        <header class="facts-head">
+            <h1 class="section-title">Beyond Academia</h1>
+            <p class="facts-sub">A glimpse into my life outside of research and AI</p>
+        </header>
+
+        <!-- Soccer -->
+        <article class="story">
+            <div class="story-text">
+                <div class="story-head">
+                    <span class="story-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trophy" class="lucide lucide-trophy"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></span>
+                    <h2>The Soccer Dream</h2>
+                </div>
+                <p>During my teenage years, all I ever wanted was to become a professional soccer player. While that dream didn't materialize, I did play for Major League Soccer's (MLS) Columbus Crew reserve team in the 2016–17 season, and have a few photos from my mohawk days (typical soccer players am I right) that I can now laugh at.</p>
+            </div>
+            <figure class="story-media" data-carousel>
+                <div class="mount">
+                    <div class="carousel-window">
+                        <div class="carousel-track">
+                            <img src="./assets/IMG/fun-facts/football1.JPG" alt="Playing soccer for Columbus Crew - Photo 1" width="2048" height="1367">
+                            <img src="./assets/IMG/fun-facts/football2.JPG" alt="Playing soccer for Columbus Crew - Photo 2" width="2048" height="1367" loading="lazy">
+                        </div>
+                    </div>
+                    <button class="carousel-button carousel-prev" aria-label="Previous photo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg></button>
+                    <button class="carousel-button carousel-next" aria-label="Next photo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button>
+                </div>
+                <figcaption class="story-caption">Playing for Columbus Crew (The Mohawk Era)</figcaption>
+                <div class="carousel-dots"></div>
+            </figure>
+        </article>
+
+        <!-- Fighting -->
+        <article class="story reverse">
+            <div class="story-text">
+                <div class="story-head">
+                    <span class="story-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span>
+                    <h2>From the Pitch to the Ring</h2>
+                </div>
+                <p>After soccer, I picked up fighting as a hobby and have a 1–1 record in sanctioned Muay Thai/Kickboxing bouts. This is a picture of me winning my first fight by finish.</p>
+            </div>
+            <figure class="story-media" data-carousel>
+                <div class="mount">
+                    <div class="carousel-window">
+                        <div class="carousel-track">
+                            <img src="./assets/IMG/fun-facts/fighting1.JPG" alt="Muay Thai fight - Photo 1" width="750" height="563" loading="lazy">
+                            <img src="./assets/IMG/fun-facts/fighting2.JPG" alt="Muay Thai fight - Photo 2" width="750" height="563" loading="lazy">
+                        </div>
+                    </div>
+                    <button class="carousel-button carousel-prev" aria-label="Previous photo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg></button>
+                    <button class="carousel-button carousel-next" aria-label="Next photo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button>
+                </div>
+                <figcaption class="story-caption">Winning My First Muay Thai/Kickboxing Fight by KO</figcaption>
+                <div class="carousel-dots"></div>
+            </figure>
+        </article>
+
+        <!-- E-sports -->
+        <article class="story">
+            <div class="story-text">
+                <div class="story-head">
+                    <span class="story-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gamepad-2" class="lucide lucide-gamepad-2"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg></span>
+                    <h2>Professional E-Sports</h2>
+                </div>
+                <p>I was also a professional E-sport player for a while. In 2017, during a difficult period in my life, I spent most of my time playing Pro Evolution Soccer 2017. I became so good at it that I was ranked 45th on the American continental server. Konami even flew me to LA to compete in the US National Championship (with food and hotel all paid), but I sadly lost the semi-final by one goal, so I didn't get to play in the continental final.</p>
+                <p>I still play PES from time to time, staying around the top 1000 in the world, though I'm not as good as I used to be. You can check out some of my recent gameplay on my <a href="https://www.youtube.com/@FlyinGodzilla" target="_blank" class="inline-link">YouTube channel</a>!</p>
+            </div>
+            <figure class="story-media">
+                <div class="mount">
+                    <img src="./assets/IMG/fun-facts/e-sport.JPG" alt="Competing in PES US National Championship" width="1280" height="720" loading="lazy">
+                </div>
+                <figcaption class="story-caption">Former Professional E-Sport Player</figcaption>
+            </figure>
+        </article>
+
+        <!-- Photography -->
+        <article class="story wide">
+            <div class="story-text">
+                <div class="story-head">
+                    <span class="story-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span>
+                    <h2>Through the Lens</h2>
+                </div>
+                <p>When I'm not thinking about AI, I love capturing moments through photos. Here are some of my favorite shots.</p>
+            </div>
+            <div class="photo-row">
+                <div class="mount"><img src="./assets/IMG/fun-facts/photography1.webp" alt="Photography 1" width="675" height="1200" loading="lazy"></div>
+                <div class="mount"><img src="./assets/IMG/fun-facts/photography2.webp" alt="Photography 2" width="675" height="1200" loading="lazy"></div>
+                <div class="mount"><img src="./assets/IMG/fun-facts/photography3.webp" alt="Photography 3" width="675" height="1200" loading="lazy"></div>
+                <div class="mount"><img src="./assets/IMG/fun-facts/photography4.webp" alt="Photography 4" width="675" height="1200" loading="lazy"></div>
+            </div>
+        </article>
+
+        <div class="facts-back">
+            <a href="/" class="btn btn-outline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Back to Main Site</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-scroll" aria-hidden="true"></div>
+        <div class="container">
+            <p>&copy; 2027 Haoran Zheng. All rights reserved.</p>
+            <p class="credit">Painting: <a href="https://www.clevelandart.org/art/1953.126" target="_blank" rel="noopener"><em>Streams and Mountains without End</em> (溪山無盡)</a>, China, c. 1100&ndash;1150, The Cleveland Museum of Art, public domain.</p>
+        </div>
+    </footer>
+
+    <script src="/script.js?v=20261224c"></script>
+    <script>
+        // the carousels: arrows, dots (the current one a cinnabar dash), and a swipe on touch screens
+        document.querySelectorAll('[data-carousel]').forEach(function (fig) {
+            var track = fig.querySelector('.carousel-track');
+            var dots = fig.querySelector('.carousel-dots');
+            var n = track.children.length, i = 0;
+            function go(k) {
+                i = (k + n) % n;
+                track.style.transform = 'translateX(' + (-100 * i) + '%)';
+                dots.querySelectorAll('.carousel-dot').forEach(function (d, j) { d.classList.toggle('active', j === i); });
+            }
+            for (var k = 0; k < n; k++) {
+                var b = document.createElement('button');
+                b.className = 'carousel-dot' + (k === 0 ? ' active' : '');
+                b.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + n);
+                b.addEventListener('click', go.bind(null, k));
+                dots.appendChild(b);
+            }
+            fig.querySelector('.carousel-prev').addEventListener('click', function () { go(i - 1); });
+            fig.querySelector('.carousel-next').addEventListener('click', function () { go(i + 1); });
+            var x0 = null;
+            track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', function (e) {
+                if (x0 === null) return;
+                var dx = e.changedTouches[0].clientX - x0;
+                if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+                x0 = null;
+            });
+        });
+    </script>
+</body>
+</html>
